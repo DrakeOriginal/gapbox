@@ -85,8 +85,8 @@ Older versions are on the [Releases page](https://github.com/drakeoriginal/gapbo
 ## Install
 
 1. Run **GapboxSetup-1.0.0.exe**. For the portable version, extract the zip and run `Gapbox.exe`.
-2. Open Gapbox. The first-time setup checks your PC, turns on Hyper-V and builds the sandbox. It took about 10
-   minutes on a fast connection. If Hyper-V was off, Windows restarts once.
+2. Open Gapbox. The first-time setup checks your PC, turns on Hyper-V and builds the sandbox. It takes about 10
+   minutes on a fast connection. If Hyper-V is off, Windows restarts once.
 3. On the **Library** page, click **Add game folder** and pick the game's folder. Open it and press
    **Start** to boot the sandbox.
 

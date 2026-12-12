@@ -13,7 +13,7 @@ and run it. For the portable version, extract the zip and run `Gapbox.exe`.
 
 ## First-time setup
 
-Setup starts the first time you open Gapbox. It took about 10 minutes on a fast connection in our test. Keep
+Setup starts the first time you open Gapbox. It takes about 10 minutes on a fast connection. Keep
 Gapbox open. If setup stops, open it again and run setup; it skips the steps it already finished, and the
 Windows download picks up where it left off.
 
