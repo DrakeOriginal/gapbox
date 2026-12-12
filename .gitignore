@@ -1,0 +1,41 @@
+# Build output and environments
+out/
+build/
+/dist/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.ruff_cache/
+
+# Dev-only snapshots and transient results (never needed in git)
+notes/gapbox/repo-snapshot/
+notes/gapbox/e2e-result.json
+
+# Signing material never goes in git
+*.pfx
+*.pvk
+*.key
+*.cer
+*.p12
+*.snk
+
+# Runtime data and logs
+logs/
+*.log
+/data/
+/images/
+/sessions/
+/stage/
+/run/
+/secrets/
+*.vhdx
+*.vhd
+*.iso
+
+# Editors and OS
+.vscode/
+.idea/
+*.swp
+Thumbs.db
+desktop.ini

@@ -1,0 +1,2 @@
+// The Gapbox icon for the viewer's .exe, title bar and taskbar (tools/build-native.ps1 passes /I packaging).
+1 ICON "gapbox.ico"

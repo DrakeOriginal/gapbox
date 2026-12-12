@@ -1,0 +1,46 @@
+{
+  "drivers": [
+    {
+      "id": "vigembus",
+      "name": "ViGEmBus",
+      "version": "1.22.0",
+      "purpose": "Virtual game controllers inside the sandbox",
+      "url": "https://github.com/nefarius/ViGEmBus/releases/download/v1.22.0/ViGEmBus_1.22.0_x64_x86_arm64.exe",
+      "size": 6278576,
+      "sha256": "89220a7865076b342892f98865f3499fb7c4cfd673159e89d352c360fd014c6a",
+      "kind": "exe",
+      "install": "/qn /norestart",
+      "license": "BSD-3-Clause",
+      "copyright": "Copyright (c) 2016-2022 Nefarius Software Solutions e.U. and Contributors",
+      "project_url": "https://github.com/nefarius/ViGEmBus"
+    },
+    {
+      "id": "vdd",
+      "name": "Virtual Display Driver",
+      "version": "26.12.3",
+      "purpose": "Virtual monitor so games get a real display and resolution",
+      "url": "https://github.com/VirtualDrivers/Virtual-Display-Driver/releases/download/26.12.3/VirtualDisplayDriver-x64.Driver.Only.zip",
+      "size": 189381,
+      "sha256": "9238068c6288e05445381e7bfb111d71e1a554d44f5f9293d5156d181c83c066",
+      "kind": "zip",
+      "inf": "MttVDD.inf",
+      "license": "MIT",
+      "copyright": "Copyright (c) 2022 MikeTheTech and Virtual Display Driver contributors",
+      "project_url": "https://github.com/VirtualDrivers/Virtual-Display-Driver"
+    },
+    {
+      "id": "vad",
+      "name": "Virtual Audio Driver",
+      "version": "25.7.14",
+      "purpose": "Virtual sound device so games play audio inside the sandbox",
+      "url": "https://github.com/VirtualDrivers/Virtual-Audio-Driver/releases/download/25.7.14/Virtual.Audio.Driver.Signed.-.25.7.14.zip",
+      "size": 50999,
+      "sha256": "dd10560994de65a7e587fb8b93c0d7e9838292d9c3566a0976c2786d727292bd",
+      "kind": "zip",
+      "inf": "VirtualAudioDriver.inf",
+      "license": "MIT",
+      "copyright": "Copyright (c) Virtual Audio Driver contributors",
+      "project_url": "https://github.com/VirtualDrivers/Virtual-Audio-Driver"
+    }
+  ]
+}

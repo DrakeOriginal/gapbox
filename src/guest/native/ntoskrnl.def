@@ -1,0 +1,20 @@
+; Kernel imports used by gbshm.c. tools/build-native.ps1 turns this into an import library with lib.exe,
+; so the driver builds with plain MSVC and no WDK.
+LIBRARY ntoskrnl.exe
+EXPORTS
+    MmMapIoSpace
+    MmUnmapIoSpace
+    MmGetPhysicalMemoryRanges
+    ExFreePoolWithTag
+    IoAllocateMdl
+    IoFreeMdl
+    MmBuildMdlForNonPagedPool
+    MmMapLockedPagesSpecifyCache
+    MmUnmapLockedPages
+    IoCreateDevice
+    IoDeleteDevice
+    IoCreateSymbolicLink
+    IoDeleteSymbolicLink
+    IofCompleteRequest
+    IoGetCurrentProcess
+    __C_specific_handler

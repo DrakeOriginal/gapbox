@@ -26,6 +26,8 @@
   &nbsp;&middot;&nbsp;
   <a href="#known-limits">Known limits</a>
   &nbsp;&middot;&nbsp;
+  <a href="docs/Build.md">Build from source</a>
+  &nbsp;&middot;&nbsp;
   <a href="CHANGELOG.md">Changelog</a>
 </p>
 
@@ -35,6 +37,9 @@ Gapbox runs PC games inside a second Windows 11 on your PC, called the sandbox. 
 so a game inside it cannot reach the internet or your home network. It also cannot see your files. Games still draw
 on your real graphics card, because Windows shares the card with the sandbox. Games that need an online account,
 an online launcher or online anti-cheat do not work.
+
+Gapbox is free and open source under the MIT license. All of its code is in this repository, and
+[Building from source](docs/Build.md) shows how to build it yourself.
 
 > [!NOTE]
 > Download Gapbox only from the [Releases page](https://github.com/drakeoriginal/gapbox/releases) of this
@@ -77,6 +82,12 @@ an online launcher or online anti-cheat do not work.
 
 Older versions are on the [Releases page](https://github.com/drakeoriginal/gapbox/releases). The
 [changelog](CHANGELOG.md) lists what changed.
+
+The installer is not code-signed yet, so Windows SmartScreen may say the publisher is unknown. Click **More info**,
+then **Run anyway**. To check your download, run `Get-FileHash GapboxSetup-1.0.1.exe` in PowerShell and compare the
+result with `SHA256SUMS.txt` on the Releases page.
+
+If Gapbox is useful to you, a star on this repository helps other people find it.
 
 > [!WARNING]
 > Gapbox includes no Windows and no games. Setup downloads the Windows 11 Enterprise LTSC evaluation from
@@ -172,12 +183,15 @@ Report security problems privately, as described in [SECURITY.md](SECURITY.md).
 | [Games, saves and controllers](docs/guide/Games.md) | Adding games, runtimes, saves, Start fresh, controls |
 | [Troubleshooting](docs/guide/Troubleshoot.md) | Common problems, log files, starting over |
 | [Security](docs/Security.md) | What the sandbox protects against and what it does not |
+| [Building from source](docs/Build.md) | Tools, repository layout, building the app and a release |
+| [Design overview](docs/DesignOverview.md) | How the window, the runner, the sandbox and the viewer fit together |
 
 Found a bug? Open an [issue](https://github.com/drakeoriginal/gapbox/issues) with your Windows version, graphics card
 and the log lines from around the problem.
 
 ## License
 
-Gapbox uses the [MIT License](LICENSE). [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) lists the bundled
+Gapbox uses the [MIT License](LICENSE). Bug reports, fixes and new runtime catalog entries are welcome; see
+[CONTRIBUTING.md](CONTRIBUTING.md). [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) lists the bundled
 and downloaded components. Gapbox is not affiliated with Microsoft. Windows and Hyper-V are
 trademarks of Microsoft.

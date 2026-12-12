@@ -1,0 +1,755 @@
+{
+  "schema": 1,
+  "about": "Runtime packages Gapbox can install into the sandbox before a game starts. 'url' is the pinned download, 'home' the vendor's stable link used when the pinned one is gone (then the file must carry a valid signature from 'signer'). sha256/size are filled by src/deps/pin.py. 'in_base' marks packages the base image already has when base.json does not list them.",
+  "packages": [
+    {
+      "id": "netfx35",
+      "name": ".NET Framework 3.5 (includes 2.0 and 3.0)",
+      "kind": "feature",
+      "arch": "any",
+      "order": 10,
+      "url": "media:sources/sxs",
+      "home": "media:sources/sxs",
+      "file": "sxs",
+      "sha256": "from-install-media",
+      "size": 0,
+      "silent_args": "/Online /Enable-Feature /FeatureName:NetFx3 /All /LimitAccess /Source:{sxs} /NoRestart /Quiet",
+      "ok_codes": [
+        0,
+        3010
+      ],
+      "in_base": false,
+      "note": "Offline: the feature payload comes from the Windows install media the base image was built from."
+    },
+    {
+      "id": "vcredist2005-x86",
+      "name": "Visual C++ 2005 SP1 Redistributable (x86)",
+      "kind": "exe",
+      "arch": "x86",
+      "order": 20,
+      "url": "https://download.microsoft.com/download/8/B/4/8B42259F-5D70-43F4-AC2E-4B208FD8D66A/vcredist_x86.EXE",
+      "file": "vcredist_2005_x86.exe",
+      "sha256": "8648c5fc29c44b9112fe52f9a33f80e7fc42d10f3b5b42b2121542a13e44adfd",
+      "size": 2710520,
+      "signer": "Microsoft Corporation",
+      "silent_args": "/q",
+      "ok_codes": [
+        0,
+        1638,
+        3010
+      ],
+      "in_base": false
+    },
+    {
+      "id": "vcredist2005-x64",
+      "name": "Visual C++ 2005 SP1 Redistributable (x64)",
+      "kind": "exe",
+      "arch": "x64",
+      "order": 21,
+      "url": "https://download.microsoft.com/download/8/B/4/8B42259F-5D70-43F4-AC2E-4B208FD8D66A/vcredist_x64.EXE",
+      "file": "vcredist_2005_x64.exe",
+      "sha256": "4487570bd86e2e1aac29db2a1d0a91eb63361fcaac570808eb327cd4e0e2240d",
+      "size": 3179000,
+      "signer": "Microsoft Corporation",
+      "silent_args": "/q",
+      "ok_codes": [
+        0,
+        1638,
+        3010
+      ],
+      "in_base": false
+    },
+    {
+      "id": "vcredist2008-x86",
+      "name": "Visual C++ 2008 SP1 Redistributable (x86)",
+      "kind": "exe",
+      "arch": "x86",
+      "order": 22,
+      "url": "https://download.microsoft.com/download/5/D/8/5D8C65CB-C849-4025-8E95-C3966CAFD8AE/vcredist_x86.exe",
+      "file": "vcredist_2008_x86.exe",
+      "sha256": "8742bcbf24ef328a72d2a27b693cc7071e38d3bb4b9b44dec42aa3d2c8d61d92",
+      "size": 4483040,
+      "signer": "Microsoft Corporation",
+      "silent_args": "/q",
+      "ok_codes": [
+        0,
+        1638,
+        3010
+      ],
+      "in_base": false
+    },
+    {
+      "id": "vcredist2008-x64",
+      "name": "Visual C++ 2008 SP1 Redistributable (x64)",
+      "kind": "exe",
+      "arch": "x64",
+      "order": 23,
+      "url": "https://download.microsoft.com/download/5/D/8/5D8C65CB-C849-4025-8E95-C3966CAFD8AE/vcredist_x64.exe",
+      "file": "vcredist_2008_x64.exe",
+      "sha256": "c5e273a4a16ab4d5471e91c7477719a2f45ddadb76c7f98a38fa5074a6838654",
+      "size": 5211080,
+      "signer": "Microsoft Corporation",
+      "silent_args": "/q",
+      "ok_codes": [
+        0,
+        1638,
+        3010
+      ],
+      "in_base": false
+    },
+    {
+      "id": "vcredist2010-x86",
+      "name": "Visual C++ 2010 SP1 Redistributable (x86)",
+      "kind": "exe",
+      "arch": "x86",
+      "order": 24,
+      "url": "https://download.microsoft.com/download/1/6/5/165255E7-1014-4D0A-B094-B6A430A6BFFC/vcredist_x86.exe",
+      "file": "vcredist_2010_x86.exe",
+      "sha256": "99dce3c841cc6028560830f7866c9ce2928c98cf3256892ef8e6cf755147b0d8",
+      "size": 8993744,
+      "signer": "Microsoft Corporation",
+      "silent_args": "/q /norestart",
+      "ok_codes": [
+        0,
+        1638,
+        3010,
+        5100
+      ],
+      "in_base": true
+    },
+    {
+      "id": "vcredist2010-x64",
+      "name": "Visual C++ 2010 SP1 Redistributable (x64)",
+      "kind": "exe",
+      "arch": "x64",
+      "order": 25,
+      "url": "https://download.microsoft.com/download/1/6/5/165255E7-1014-4D0A-B094-B6A430A6BFFC/vcredist_x64.exe",
+      "file": "vcredist_2010_x64.exe",
+      "sha256": "f3b7a76d84d23f91957aa18456a14b4e90609e4ce8194c5653384ed38dada6f3",
+      "size": 10277328,
+      "signer": "Microsoft Corporation",
+      "silent_args": "/q /norestart",
+      "ok_codes": [
+        0,
+        1638,
+        3010,
+        5100
+      ],
+      "in_base": true
+    },
+    {
+      "id": "vcredist2012-x86",
+      "name": "Visual C++ 2012 Update 4 Redistributable (x86)",
+      "kind": "exe",
+      "arch": "x86",
+      "order": 26,
+      "url": "https://download.microsoft.com/download/1/6/B/16B06F60-3B20-4FF2-B699-5E9B7962F9AE/VSU_4/vcredist_x86.exe",
+      "file": "vcredist_2012_x86.exe",
+      "sha256": "b924ad8062eaf4e70437c8be50fa612162795ff0839479546ce907ffa8d6e386",
+      "size": 6554576,
+      "signer": "Microsoft Corporation",
+      "silent_args": "/install /quiet /norestart",
+      "ok_codes": [
+        0,
+        1638,
+        3010
+      ],
+      "in_base": false
+    },
+    {
+      "id": "vcredist2012-x64",
+      "name": "Visual C++ 2012 Update 4 Redistributable (x64)",
+      "kind": "exe",
+      "arch": "x64",
+      "order": 27,
+      "url": "https://download.microsoft.com/download/1/6/B/16B06F60-3B20-4FF2-B699-5E9B7962F9AE/VSU_4/vcredist_x64.exe",
+      "file": "vcredist_2012_x64.exe",
+      "sha256": "681be3e5ba9fd3da02c09d7e565adfa078640ed66a0d58583efad2c1e3cc4064",
+      "size": 7186992,
+      "signer": "Microsoft Corporation",
+      "silent_args": "/install /quiet /norestart",
+      "ok_codes": [
+        0,
+        1638,
+        3010
+      ],
+      "in_base": false
+    },
+    {
+      "id": "vcredist2013-x86",
+      "name": "Visual C++ 2013 Redistributable (x86)",
+      "kind": "exe",
+      "arch": "x86",
+      "order": 28,
+      "url": "https://download.visualstudio.microsoft.com/download/pr/10912113/5da66ddebb0ad32ebd4b922fd82e8e25/vcredist_x86.exe",
+      "home": "https://aka.ms/highdpimfc2013x86enu",
+      "file": "vcredist_2013_x86.exe",
+      "sha256": "53b605d1100ab0a88b867447bbf9274b5938125024ba01f5105a9e178a3dcdbd",
+      "size": 6510136,
+      "signer": "Microsoft Corporation",
+      "silent_args": "/install /quiet /norestart",
+      "ok_codes": [
+        0,
+        1638,
+        3010
+      ],
+      "in_base": true
+    },
+    {
+      "id": "vcredist2013-x64",
+      "name": "Visual C++ 2013 Redistributable (x64)",
+      "kind": "exe",
+      "arch": "x64",
+      "order": 29,
+      "url": "https://download.visualstudio.microsoft.com/download/pr/10912041/cee5d6bca2ddbcd039da727bf4acb48a/vcredist_x64.exe",
+      "home": "https://aka.ms/highdpimfc2013x64enu",
+      "file": "vcredist_2013_x64.exe",
+      "sha256": "a4bba7701e355ae29c403431f871a537897c363e215cafe706615e270984f17c",
+      "size": 7200744,
+      "signer": "Microsoft Corporation",
+      "silent_args": "/install /quiet /norestart",
+      "ok_codes": [
+        0,
+        1638,
+        3010
+      ],
+      "in_base": true
+    },
+    {
+      "id": "vcredist2015-x86",
+      "name": "Visual C++ 2015-2022 Redistributable (x86)",
+      "kind": "exe",
+      "arch": "x86",
+      "order": 30,
+      "url": "https://download.visualstudio.microsoft.com/download/pr/3d45ef10-4d79-4d96-ba6f-3b0615ee9602/0C09F2611660441084CE0DF425C51C11E147E6447963C3690F97E0B25C55ED64/VC_redist.x86.exe",
+      "home": "https://aka.ms/vs/17/release/vc_redist.x86.exe",
+      "file": "vc_redist_2015_2022_x86.exe",
+      "sha256": "0c09f2611660441084ce0df425c51c11e147e6447963c3690f97e0b25c55ed64",
+      "size": 13953392,
+      "signer": "Microsoft Corporation",
+      "silent_args": "/install /quiet /norestart",
+      "ok_codes": [
+        0,
+        1638,
+        3010
+      ],
+      "in_base": true
+    },
+    {
+      "id": "vcredist2015-x64",
+      "name": "Visual C++ 2015-2022 Redistributable (x64)",
+      "kind": "exe",
+      "arch": "x64",
+      "order": 31,
+      "url": "https://download.visualstudio.microsoft.com/download/pr/3d45ef10-4d79-4d96-ba6f-3b0615ee9602/CC0FF0EB1DC3F5188AE6300FAEF32BF5BEEBA4BDD6E8E445A9184072096B713B/VC_redist.x64.exe",
+      "home": "https://aka.ms/vs/17/release/vc_redist.x64.exe",
+      "file": "vc_redist_2015_2022_x64.exe",
+      "sha256": "cc0ff0eb1dc3f5188ae6300faef32bf5beeba4bdd6e8e445a9184072096b713b",
+      "size": 25635768,
+      "signer": "Microsoft Corporation",
+      "silent_args": "/install /quiet /norestart",
+      "ok_codes": [
+        0,
+        1638,
+        3010
+      ],
+      "in_base": true
+    },
+    {
+      "id": "directx-jun2010",
+      "name": "DirectX End-User Runtime (June 2010)",
+      "kind": "dx",
+      "arch": "any",
+      "order": 40,
+      "url": "https://download.microsoft.com/download/8/4/A/84A35BF1-DAFE-4AE8-82AF-AD2AE20B6B14/directx_Jun2010_redist.exe",
+      "file": "directx_Jun2010_redist.exe",
+      "sha256": "053f76dcbb28802e23341b6a787e3b0791c0fa5c8d4d011b1044172dbf89c73b",
+      "size": 100275120,
+      "signer": "Microsoft Corporation",
+      "silent_args": "/Q /T:{tmp} && DXSETUP.exe /silent",
+      "ok_codes": [
+        0
+      ],
+      "in_base": true
+    },
+    {
+      "id": "netfx481",
+      "name": ".NET Framework 4.8.1",
+      "kind": "exe",
+      "arch": "any",
+      "order": 50,
+      "url": "https://download.microsoft.com/download/4/b/2/cd00d4ed-ebdd-49ee-8a33-eabc3d1030e3/NDP481-x86-x64-AllOS-ENU.exe",
+      "home": "https://go.microsoft.com/fwlink/?linkid=2203305",
+      "file": "NDP481-x86-x64-AllOS-ENU.exe",
+      "sha256": "c0ca2e0c9cd18a24a0a77369a13fae2c2c4e8bc83355dd24e5ddc00f9d791fe3",
+      "size": 77688504,
+      "signer": "Microsoft Corporation",
+      "silent_args": "/q /norestart",
+      "ok_codes": [
+        0,
+        1641,
+        3010,
+        5100
+      ],
+      "in_base": true,
+      "detect": {
+        "key": "HKLM:\\SOFTWARE\\Microsoft\\NET Framework Setup\\NDP\\v4\\Full",
+        "value": "Release",
+        "min": 533320
+      },
+      "note": "Windows 11 22H2 and later already ship 4.8.1; the detect rule skips the install there."
+    },
+    {
+      "id": "dotnet6-desktop-x86",
+      "name": ".NET 6 Desktop Runtime (x86)",
+      "kind": "exe",
+      "arch": "x86",
+      "order": 60,
+      "channel": "6.0",
+      "rid": "win-x86",
+      "url": "https://builds.dotnet.microsoft.com/dotnet/WindowsDesktop/6.0.36/windowsdesktop-runtime-6.0.36-win-x86.exe",
+      "file": "windowsdesktop-runtime-6.0.36-win-x86.exe",
+      "sha256": "4e77bd970df0a06528ee88d33e4a8c9fb85beedbdd7219b017083acf0c3aa39e",
+      "size": 52173224,
+      "signer": "Microsoft Corporation",
+      "silent_args": "/install /quiet /norestart",
+      "ok_codes": [
+        0,
+        1638,
+        3010
+      ],
+      "in_base": false,
+      "version": "6.0.36"
+    },
+    {
+      "id": "dotnet6-desktop-x64",
+      "name": ".NET 6 Desktop Runtime (x64)",
+      "kind": "exe",
+      "arch": "x64",
+      "order": 61,
+      "channel": "6.0",
+      "rid": "win-x64",
+      "url": "https://builds.dotnet.microsoft.com/dotnet/WindowsDesktop/6.0.36/windowsdesktop-runtime-6.0.36-win-x64.exe",
+      "file": "windowsdesktop-runtime-6.0.36-win-x64.exe",
+      "sha256": "0d20debb26fc8b2bc84f25fbd9d4596a6364af8517ebf012e8b871127b798941",
+      "size": 57380656,
+      "signer": "Microsoft Corporation",
+      "silent_args": "/install /quiet /norestart",
+      "ok_codes": [
+        0,
+        1638,
+        3010
+      ],
+      "in_base": false,
+      "version": "6.0.36"
+    },
+    {
+      "id": "dotnet7-desktop-x86",
+      "name": ".NET 7 Desktop Runtime (x86)",
+      "kind": "exe",
+      "arch": "x86",
+      "order": 62,
+      "channel": "7.0",
+      "rid": "win-x86",
+      "url": "https://builds.dotnet.microsoft.com/dotnet/WindowsDesktop/7.0.20/windowsdesktop-runtime-7.0.20-win-x86.exe",
+      "file": "windowsdesktop-runtime-7.0.20-win-x86.exe",
+      "sha256": "58d32d9857bda5da99afc217669aedacdffb20aed61f15315718eeb3a455b273",
+      "size": 53193856,
+      "signer": "Microsoft Corporation",
+      "silent_args": "/install /quiet /norestart",
+      "ok_codes": [
+        0,
+        1638,
+        3010
+      ],
+      "in_base": false,
+      "version": "7.0.20"
+    },
+    {
+      "id": "dotnet7-desktop-x64",
+      "name": ".NET 7 Desktop Runtime (x64)",
+      "kind": "exe",
+      "arch": "x64",
+      "order": 63,
+      "channel": "7.0",
+      "rid": "win-x64",
+      "url": "https://builds.dotnet.microsoft.com/dotnet/WindowsDesktop/7.0.20/windowsdesktop-runtime-7.0.20-win-x64.exe",
+      "file": "windowsdesktop-runtime-7.0.20-win-x64.exe",
+      "sha256": "57e7c16e7226c9a29dbc3faedd9e5876cec494c7660528052f52160521e7b714",
+      "size": 58011208,
+      "signer": "Microsoft Corporation",
+      "silent_args": "/install /quiet /norestart",
+      "ok_codes": [
+        0,
+        1638,
+        3010
+      ],
+      "in_base": false,
+      "version": "7.0.20"
+    },
+    {
+      "id": "dotnet8-desktop-x86",
+      "name": ".NET 8 Desktop Runtime (x86)",
+      "kind": "exe",
+      "arch": "x86",
+      "order": 64,
+      "channel": "8.0",
+      "rid": "win-x86",
+      "url": "https://builds.dotnet.microsoft.com/dotnet/WindowsDesktop/8.0.34/windowsdesktop-runtime-8.0.34-win-x86.exe",
+      "file": "windowsdesktop-runtime-8.0.34-win-x86.exe",
+      "sha256": "5c3b9172c69593b28b42df5e9def6d4e1e35085f7bc9b38fb3ac085ed790bcae",
+      "size": 53693344,
+      "signer": "Microsoft Corporation",
+      "silent_args": "/install /quiet /norestart",
+      "ok_codes": [
+        0,
+        1638,
+        3010
+      ],
+      "in_base": false,
+      "version": "8.0.34"
+    },
+    {
+      "id": "dotnet8-desktop-x64",
+      "name": ".NET 8 Desktop Runtime (x64)",
+      "kind": "exe",
+      "arch": "x64",
+      "order": 65,
+      "channel": "8.0",
+      "rid": "win-x64",
+      "url": "https://builds.dotnet.microsoft.com/dotnet/WindowsDesktop/8.0.34/windowsdesktop-runtime-8.0.34-win-x64.exe",
+      "file": "windowsdesktop-runtime-8.0.34-win-x64.exe",
+      "sha256": "37aa8a02acc1973ddd7e3de993a02007ccef26b48fa35b09d087fa8ab4602795",
+      "size": 58431296,
+      "signer": "Microsoft Corporation",
+      "silent_args": "/install /quiet /norestart",
+      "ok_codes": [
+        0,
+        1638,
+        3010
+      ],
+      "in_base": true,
+      "version": "8.0.34"
+    },
+    {
+      "id": "dotnet9-desktop-x86",
+      "name": ".NET 9 Desktop Runtime (x86)",
+      "kind": "exe",
+      "arch": "x86",
+      "order": 66,
+      "channel": "9.0",
+      "rid": "win-x86",
+      "url": "https://builds.dotnet.microsoft.com/dotnet/WindowsDesktop/9.0.23/windowsdesktop-runtime-9.0.23-win-x86.exe",
+      "file": "windowsdesktop-runtime-9.0.23-win-x86.exe",
+      "sha256": "8ec9c835bd1da748e18e100201f5a9551521b94c0165f19546749b72cbccd487",
+      "size": 55523896,
+      "signer": "Microsoft Corporation",
+      "silent_args": "/install /quiet /norestart",
+      "ok_codes": [
+        0,
+        1638,
+        3010
+      ],
+      "in_base": false,
+      "version": "9.0.23"
+    },
+    {
+      "id": "dotnet9-desktop-x64",
+      "name": ".NET 9 Desktop Runtime (x64)",
+      "kind": "exe",
+      "arch": "x64",
+      "order": 67,
+      "channel": "9.0",
+      "rid": "win-x64",
+      "url": "https://builds.dotnet.microsoft.com/dotnet/WindowsDesktop/9.0.23/windowsdesktop-runtime-9.0.23-win-x64.exe",
+      "file": "windowsdesktop-runtime-9.0.23-win-x64.exe",
+      "sha256": "eefb60bd0f3fb33c0787074cebc0467ffba32bcb01088613121649fc3bdb4a27",
+      "size": 60732976,
+      "signer": "Microsoft Corporation",
+      "silent_args": "/install /quiet /norestart",
+      "ok_codes": [
+        0,
+        1638,
+        3010
+      ],
+      "in_base": true,
+      "version": "9.0.23"
+    },
+    {
+      "id": "dotnet10-desktop-x86",
+      "name": ".NET 10 Desktop Runtime (x86)",
+      "kind": "exe",
+      "arch": "x86",
+      "order": 68,
+      "channel": "10.0",
+      "rid": "win-x86",
+      "url": "https://builds.dotnet.microsoft.com/dotnet/WindowsDesktop/10.0.16/windowsdesktop-runtime-10.0.16-win-x86.exe",
+      "file": "windowsdesktop-runtime-10.0.16-win-x86.exe",
+      "sha256": "4c2f5f103cabe571433fd5dea6e8bea2bb7a9128580d4f379cd1cbe5c4e7c1a6",
+      "size": 55595352,
+      "signer": "Microsoft Corporation",
+      "silent_args": "/install /quiet /norestart",
+      "ok_codes": [
+        0,
+        1638,
+        3010
+      ],
+      "in_base": false,
+      "version": "10.0.16"
+    },
+    {
+      "id": "dotnet10-desktop-x64",
+      "name": ".NET 10 Desktop Runtime (x64)",
+      "kind": "exe",
+      "arch": "x64",
+      "order": 69,
+      "channel": "10.0",
+      "rid": "win-x64",
+      "url": "https://builds.dotnet.microsoft.com/dotnet/WindowsDesktop/10.0.16/windowsdesktop-runtime-10.0.16-win-x64.exe",
+      "file": "windowsdesktop-runtime-10.0.16-win-x64.exe",
+      "sha256": "cb64d47d25e65b95d9a33acacabc8742bf432db2cc687e0642765566fc3a3fd3",
+      "size": 60025416,
+      "signer": "Microsoft Corporation",
+      "silent_args": "/install /quiet /norestart",
+      "ok_codes": [
+        0,
+        1638,
+        3010
+      ],
+      "in_base": false,
+      "version": "10.0.16"
+    },
+    {
+      "id": "xna40",
+      "name": "Microsoft XNA Framework 4.0 Refresh",
+      "kind": "msi",
+      "arch": "any",
+      "order": 70,
+      "url": "https://download.microsoft.com/download/A/C/2/AC2C903B-E6E8-42C2-9FD7-BEBAC362A930/xnafx40_redist.msi",
+      "file": "xnafx40_redist.msi",
+      "sha256": "47260420773a20443fb1e38a89b7f39c5237a80a842de598e6c8f7f90a3bbd6d",
+      "size": 7054848,
+      "signer": "Microsoft Corporation",
+      "silent_args": "/qn /norestart",
+      "ok_codes": [
+        0,
+        1638,
+        3010
+      ],
+      "in_base": false
+    },
+    {
+      "id": "openal",
+      "name": "OpenAL 2.1 runtime (Creative)",
+      "kind": "zip",
+      "arch": "any",
+      "order": 80,
+      "url": "https://openal.org/downloads/oalinst.zip",
+      "file": "oalinst.zip",
+      "sha256": "d165bcb7628fd950d14847585468cc11943b2a1da92a59a839d397c68f9d4b06",
+      "size": 590434,
+      "signer": "",
+      "silent_args": "oalinst.exe /s",
+      "ok_codes": [
+        0
+      ],
+      "in_base": false
+    },
+    {
+      "id": "physx-legacy",
+      "name": "NVIDIA PhysX System Software 9.13.0604 (legacy)",
+      "kind": "msi",
+      "arch": "any",
+      "order": 90,
+      "url": "https://us.download.nvidia.com/Windows/9.13.0604/PhysX-9.13.0604-SystemSoftware-Legacy.msi",
+      "file": "PhysX-9.13.0604-SystemSoftware-Legacy.msi",
+      "sha256": "2b78df4a9004f5c4220d62c363709e5ac5e2e58df9f2284df0254cbfa4970d91",
+      "size": 20154368,
+      "signer": "NVIDIA Corporation",
+      "silent_args": "/qn /norestart",
+      "ok_codes": [
+        0,
+        1638,
+        3010
+      ],
+      "in_base": false
+    }
+  ],
+  "rules": {
+    "dll": {
+      "msvcr80.dll": "vcredist2005",
+      "msvcp80.dll": "vcredist2005",
+      "msvcm80.dll": "vcredist2005",
+      "mfc80.dll": "vcredist2005",
+      "mfc80u.dll": "vcredist2005",
+      "atl80.dll": "vcredist2005",
+      "vcomp.dll": "vcredist2005",
+      "msvcr90.dll": "vcredist2008",
+      "msvcp90.dll": "vcredist2008",
+      "msvcm90.dll": "vcredist2008",
+      "mfc90.dll": "vcredist2008",
+      "mfc90u.dll": "vcredist2008",
+      "atl90.dll": "vcredist2008",
+      "vcomp90.dll": "vcredist2008",
+      "msvcr100.dll": "vcredist2010",
+      "msvcp100.dll": "vcredist2010",
+      "mfc100.dll": "vcredist2010",
+      "mfc100u.dll": "vcredist2010",
+      "atl100.dll": "vcredist2010",
+      "vcomp100.dll": "vcredist2010",
+      "msvcr110.dll": "vcredist2012",
+      "msvcp110.dll": "vcredist2012",
+      "vccorlib110.dll": "vcredist2012",
+      "mfc110.dll": "vcredist2012",
+      "mfc110u.dll": "vcredist2012",
+      "vcomp110.dll": "vcredist2012",
+      "vcamp110.dll": "vcredist2012",
+      "msvcr120.dll": "vcredist2013",
+      "msvcp120.dll": "vcredist2013",
+      "vccorlib120.dll": "vcredist2013",
+      "mfc120.dll": "vcredist2013",
+      "mfc120u.dll": "vcredist2013",
+      "vcomp120.dll": "vcredist2013",
+      "vcamp120.dll": "vcredist2013",
+      "vcruntime140.dll": "vcredist2015",
+      "vcruntime140_1.dll": "vcredist2015",
+      "msvcp140.dll": "vcredist2015",
+      "msvcp140_1.dll": "vcredist2015",
+      "msvcp140_2.dll": "vcredist2015",
+      "msvcp140_atomic_wait.dll": "vcredist2015",
+      "msvcp140_codecvt_ids.dll": "vcredist2015",
+      "concrt140.dll": "vcredist2015",
+      "vccorlib140.dll": "vcredist2015",
+      "vcomp140.dll": "vcredist2015",
+      "vcamp140.dll": "vcredist2015",
+      "mfc140.dll": "vcredist2015",
+      "mfc140u.dll": "vcredist2015",
+      "physxloader.dll": "physx-legacy",
+      "physxcore.dll": "physx-legacy",
+      "physxcooking.dll": "physx-legacy",
+      "nxcooking.dll": "physx-legacy",
+      "openal32.dll": "openal",
+      "wrap_oal.dll": "openal"
+    },
+    "dll_prefix": {
+      "d3dx9_": "directx-jun2010",
+      "d3dx10": "directx-jun2010",
+      "d3dx11_": "directx-jun2010",
+      "d3dcsx_4": "directx-jun2010",
+      "d3dcompiler_3": "directx-jun2010",
+      "d3dcompiler_4": "directx-jun2010",
+      "xinput1_1": "directx-jun2010",
+      "xinput1_2": "directx-jun2010",
+      "xinput1_3": "directx-jun2010",
+      "xaudio2_0": "directx-jun2010",
+      "xaudio2_1": "directx-jun2010",
+      "xaudio2_2": "directx-jun2010",
+      "xaudio2_3": "directx-jun2010",
+      "xaudio2_4": "directx-jun2010",
+      "xaudio2_5": "directx-jun2010",
+      "xaudio2_6": "directx-jun2010",
+      "xaudio2_7": "directx-jun2010",
+      "x3daudio1_": "directx-jun2010",
+      "xapofx1_": "directx-jun2010",
+      "xactengine": "directx-jun2010",
+      "d3dx": "directx-jun2010"
+    },
+    "dll_builtin_in_windows": [
+      "d3dcompiler_47.dll",
+      "xinput1_4.dll",
+      "xinput9_1_0.dll",
+      "xaudio2_8.dll",
+      "xaudio2_9.dll",
+      "x3daudio1_7.dll"
+    ],
+    "bundled_redist": [
+      [
+        "(?i)^vcredist_?(x86|x64)?\\.exe$",
+        "vcredist?"
+      ],
+      [
+        "(?i)vc_?redist.*2005",
+        "vcredist2005"
+      ],
+      [
+        "(?i)vc_?redist.*2008",
+        "vcredist2008"
+      ],
+      [
+        "(?i)vc_?redist.*2010",
+        "vcredist2010"
+      ],
+      [
+        "(?i)vc_?redist.*2012",
+        "vcredist2012"
+      ],
+      [
+        "(?i)vc_?redist.*2013",
+        "vcredist2013"
+      ],
+      [
+        "(?i)vc_?redist.*(2015|2017|2019|2022)",
+        "vcredist2015"
+      ],
+      [
+        "(?i)^vc_redist\\.(x86|x64)\\.exe$",
+        "vcredist2015"
+      ],
+      [
+        "(?i)^dxsetup\\.exe$",
+        "directx-jun2010"
+      ],
+      [
+        "(?i)^directx.*redist.*\\.exe$",
+        "directx-jun2010"
+      ],
+      [
+        "(?i)^oalinst\\.exe$",
+        "openal"
+      ],
+      [
+        "(?i)^xnafx40_redist\\.msi$",
+        "xna40"
+      ],
+      [
+        "(?i)^xnafx31_redist\\.msi$",
+        "!xna31"
+      ],
+      [
+        "(?i)^physx.*legacy.*\\.(msi|exe)$",
+        "physx-legacy"
+      ],
+      [
+        "(?i)^dotnetfx35.*\\.exe$",
+        "netfx35"
+      ],
+      [
+        "(?i)^ndp48.*\\.exe$",
+        "netfx481"
+      ],
+      [
+        "(?i)^dotnetfx4.*\\.exe$",
+        "netfx481"
+      ],
+      [
+        "(?i)^windowsdesktop-runtime-(\\d+)\\.",
+        "dotnet{1}-desktop"
+      ]
+    ],
+    "redist_dirs": [
+      "_commonredist",
+      "commonredist",
+      "redist",
+      "_redist",
+      "redistributables",
+      "directx",
+      "dxsetup",
+      "vcredist",
+      "dotnetfx",
+      "support",
+      "prerequisites",
+      "_installer",
+      "installers"
+    ]
+  }
+}
