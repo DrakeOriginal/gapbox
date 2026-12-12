@@ -111,7 +111,7 @@ What these parts need to do:
   above are the oldest families Microsoft lists for this kind of sharing. Without such a card, games fall back to
   slow software graphics.
 - Windows edition: Windows Home has no Hyper-V and cannot run Gapbox. Windows 10 version 2004 or newer passes
-  setup's checks, but nobody has tested it yet.
+  setup's checks, but Gapbox is tested only on Windows 11.
 
 These are the parts Gapbox needs to run, drawn from what Hyper-V, GPU sharing and Windows 11 require. The example
 chips are the oldest in each supported family. Pick any processor and graphics card at or above them.
@@ -129,7 +129,8 @@ Gapbox's setup runs the same checks and tells you what to change.
 ## Known limits
 
 - Games that need an online account, an online launcher or online anti-cheat do not work.
-- Gapbox has run on one test PC and with a few games so far. Nobody has tried a laptop with two graphics chips.
+- Gapbox is tested on one PC, an AMD CPU with 3D cache and a 4000-series NVIDIA card, with a few games. It is
+  untested on laptops with two graphics chips.
 - A game cannot write into its own folder. A game that saves next to its `.exe` cannot save.
 - The save backup covers only Documents, Saved Games and AppData. Saves in the registry or other folders stay in
   the current Windows only.
