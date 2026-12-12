@@ -32,7 +32,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/img/demo.gif" alt="A fake cracked game runs inside Gapbox and tries to call home, scan the home network, search the drives, steal browser passwords and drop a ransom note. All 7 attempts are blocked or stay inside the sandbox." width="800">
+  <img src="docs/img/demo.gif" alt="A fake &quot;Free Minecraft No Virus&quot; game runs inside Gapbox. A virus bursts out of it and slams the walls of the sealed box again and again, while a counter on the box ticks up to 30 blocked escapes. Nothing reaches the Windows desktop, and Start fresh wipes the virus away." width="720">
 </p>
 
 <p align="center"><sub>A harmless test program that acts like malware, recorded inside Gapbox. 0 of its 7 attacks reached the real PC.</sub></p>
