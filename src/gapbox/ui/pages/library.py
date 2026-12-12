@@ -68,7 +68,7 @@ class LibraryPage(Page):
     play_requested = Signal(str)
 
     def __init__(self, ctx):
-        super().__init__(max_width=1440)
+        super().__init__(max_width=1440, top=40, center=True)
         self.ctx = ctx
         head = QHBoxLayout()
         head.addWidget(label("Library", "title"), 1)

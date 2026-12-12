@@ -10,7 +10,7 @@ from PySide6.QtGui import QColor, QFont, QFontDatabase
 
 # Palette
 VOID = "#070608"        # page background
-NIGHT = "#0F0E11"       # side column, sheets
+NIGHT = "#0F0E11"       # top bar, control row, status line, sheets
 CARD = "#141217"        # raised panel that groups rows
 SLATE = "#19171C"       # controls at rest
 LIFT = "#26232A"        # focused or pressed control
@@ -21,6 +21,9 @@ FAINT = "#85838A"       # section names, units, disabled
 EMBER = "#FFFFFF"       # focus ring, progress, primary button
 EMBER_DEEP = "#BDBDC4"  # primary button while pressed
 RUST = "#E0855A"        # errors and warnings
+GO = "#6BD49B"          # status dot: the sandbox runs
+WAIT = "#E8B25A"        # status dot: starting or stopping
+SCREEN = "#000000"      # the game viewport, the same black as the viewer's letterbox bars
 LINE_ALPHA = 0.11       # empty progress and slider tracks
 
 # Type: (size px, weight, leading)
@@ -34,6 +37,7 @@ TYPE = {
     "caption": (12, 600, 1.4),   # all caps
     "numeral": (15, 400, 1.4),   # tabular figures
     "mono": (14, 400, 1.5),      # small values
+    "small": (14, 400, 1.4),     # status bar text
     "hero": (40, 400, 1.12),     # a number that stands alone, in the dot font
 }
 
@@ -45,7 +49,8 @@ RING = 2          # focus ring width
 RING_GAP = 3      # drawn this far outside the element
 PROGRESS = 2      # progress line height
 CONTENT_MAX = 720
-NAV_WIDTH = 248
+BAR = 56          # top bar and control row height
+CHIP = 38         # compact control in the bars
 
 # Motion (ms)
 PRESS, PAGE = 90, 420
@@ -130,7 +135,10 @@ def qss() -> str:
 * {{ font-family: "{SANS}"; font-size: {px(17)}px; color: {INK}; outline: none; }}
 QMainWindow, QWidget#Shell, QWidget#Wizard {{ background: {VOID}; }}
 QScrollArea, QScrollArea > QWidget > QWidget {{ background: transparent; border: none; }}
-QWidget#Nav {{ background: {NIGHT}; }}
+QWidget#TopBar {{ background: {NIGHT}; border-bottom: 1px solid {BORDER}; }}
+QWidget#Controls {{ background: {NIGHT}; }}
+QWidget#Footer {{ background: {NIGHT}; border-top: 1px solid {BORDER}; }}
+QWidget#Rule {{ background: {BORDER}; }}
 QWidget#Brand {{ background: {NIGHT}; border-left: 1px solid {BORDER}; }}
 QWidget#Card {{ background: {CARD}; border: 1px solid {BORDER}; border-radius: {px(12)}px; }}
 QLabel {{ background: transparent; color: {INK}; }}
@@ -155,6 +163,8 @@ QCheckBox::indicator {{ width: {px(20)}px; height: {px(20)}px; border-radius: {r
 QCheckBox::indicator:hover, QCheckBox::indicator:focus {{ background: {LIFT}; }}
 QCheckBox::indicator:checked {{ background: {EMBER}; border-color: {EMBER}; image: url("{(ASSET_DIR / 'tick.svg').as_posix()}"); }}
 QSlider {{ min-height: {c}px; }}
+QComboBox#Chip, QSlider#Chip {{ min-height: {px(CHIP)}px; max-height: {px(CHIP)}px; }}
+QComboBox#Chip {{ padding: 0 {px(12)}px; font-size: {px(15)}px; font-weight: 600; }}
 QSlider::groove:horizontal {{ height: 2px; background: {line_rgba}; }}
 QSlider::sub-page:horizontal {{ height: 2px; background: {EMBER}; }}
 QSlider::handle:horizontal {{ background: {EMBER}; width: {px(16)}px; height: {px(16)}px; margin: -{px(7)}px 0; border-radius: {px(8)}px; }}

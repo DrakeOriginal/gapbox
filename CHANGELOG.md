@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.0.3
+
+- One window like an emulator: a top bar with the live status and the tabs, one row of controls, and the game
+  edge to edge below it.
+- No more black bars beside the game. The new default screen size, Fit window, gives Windows in the sandbox
+  exactly the size of the game area, and the window keeps that shape while you resize it.
+- Pick the sandbox's screen size right on the Play page: Fit window, the size of your screen, or 720p up to 4K.
+  A change while the sandbox runs is used at the next Restart.
+
 ## 1.0.2
 
 - Redesigned the setup wizard and the main window: clearer headings, steadier spacing and sizing, a two-column

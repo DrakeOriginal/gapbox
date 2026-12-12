@@ -14,6 +14,7 @@ from ..paths import RING_HOST_NAME
 log = logging.getLogger("gapbox")
 
 RING_BYTES = 128 << 20
+MIN_W, MIN_H, MAX_W, MAX_H = 640, 480, 3840, 2160   # capture.cpp read_config and ring.h GB_MAX_WIDTH/HEIGHT
 GB_HOST_MAGIC = 0x31474E52584F4247   # ring.h: written by the host so the guest knows the region is live
 OFF_MAGIC, OFF_HOST_HZ = 0, 144
 
@@ -116,9 +117,11 @@ def host_display() -> tuple[int, int, int]:
 
 
 def display_for(cfg: dict) -> tuple[int, int, int]:
-    """Resolution and refresh from config, with "auto" meaning the host monitor."""
+    """Resolution and refresh from config: "auto" is the game area at the last start, "screen" the host monitor."""
     w, h, hz = host_display()
     res = str(cfg.get("resolution") or "auto").lower()
+    if res == "auto":
+        res = str(cfg.get("window_size") or "").lower()
     if "x" in res:
         try:
             w, h = (int(v) for v in res.split("x", 1))
@@ -127,5 +130,10 @@ def display_for(cfg: dict) -> tuple[int, int, int]:
     rate = str(cfg.get("refresh_hz"))
     if rate.isdecimal():
         hz = int(rate)
-    # The width and height have to be even.
-    return max(640, w // 2 * 2), max(480, h // 2 * 2), max(30, hz)
+    w, h = max(1, w), max(1, h)
+    # Scaled into the guest's limits with the shape kept, so a fitted picture still has no black bars.
+    s = min(1.0, MAX_W / w, MAX_H / h)
+    s = max(s, MIN_W / w, MIN_H / h) if s == 1.0 else s
+    w, h = round(w * s), round(h * s)
+    # Width a multiple of 8 and height even, which every display mode list takes; the viewer fills the small rest.
+    return max(MIN_W, min(MAX_W, w // 8 * 8)), max(MIN_H, min(MAX_H, h // 2 * 2)), max(30, hz)

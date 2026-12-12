@@ -84,14 +84,14 @@ hands you a clean Windows and keeps the old one aside, in case you want it back.
 
 | Version | Released | Download | Size |
 | --- | --- | --- | --- |
-| **1.0.2** | 2026-12-12 | Installer: [GapboxSetup-1.0.2.exe](https://github.com/drakeoriginal/gapbox/releases/download/v1.0.2/GapboxSetup-1.0.2.exe) | 21.4 MB |
-| | | Portable: [Gapbox-1.0.2-portable.zip](https://github.com/drakeoriginal/gapbox/releases/download/v1.0.2/Gapbox-1.0.2-portable.zip) | 29.7 MB |
+| **1.0.3** | 2026-12-12 | Installer: [GapboxSetup-1.0.3.exe](https://github.com/drakeoriginal/gapbox/releases/download/v1.0.3/GapboxSetup-1.0.3.exe) | 21.4 MB |
+| | | Portable: [Gapbox-1.0.3-portable.zip](https://github.com/drakeoriginal/gapbox/releases/download/v1.0.3/Gapbox-1.0.3-portable.zip) | 29.7 MB |
 
 Older versions are on the [Releases page](https://github.com/drakeoriginal/gapbox/releases). The
 [changelog](CHANGELOG.md) lists what changed.
 
 The installer is not code-signed yet, so Windows SmartScreen may say the publisher is unknown. Click **More info**,
-then **Run anyway**. To check your download, run `Get-FileHash GapboxSetup-1.0.2.exe` in PowerShell and compare the
+then **Run anyway**. To check your download, run `Get-FileHash GapboxSetup-1.0.3.exe` in PowerShell and compare the
 result with `SHA256SUMS.txt` on the Releases page.
 
 If Gapbox is useful to you, a star on this repository helps other people find it.
@@ -102,7 +102,7 @@ If Gapbox is useful to you, a star on this repository helps other people find it
 
 ## Install
 
-1. Run **GapboxSetup-1.0.2.exe**. For the portable version, extract the zip and run `Gapbox.exe`.
+1. Run **GapboxSetup-1.0.3.exe**. For the portable version, extract the zip and run `Gapbox.exe`.
 2. Open Gapbox. The first-time setup checks your PC, turns on Hyper-V and builds the sandbox. It takes about 10
    minutes on a fast connection. If Hyper-V is off, Windows restarts once.
 3. On the **Library** page, click **Add game folder** and pick the game's folder. Open it and press

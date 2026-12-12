@@ -13,8 +13,6 @@ from gapbox.ui import theme as t
 from gapbox.ui.pages import button_row
 from gapbox.ui.widgets import Button, Field, Page, Sheet, label, set_tone
 
-RESOLUTIONS = (("auto", "Same as this screen"), ("1280x720", "1280 x 720"), ("1920x1080", "1920 x 1080"),
-               ("2560x1440", "2560 x 1440"), ("3840x2160", "3840 x 2160"))
 HERTZ = (("auto", "Same as this screen"), (60, "60 Hz"), (75, "75 Hz"), (120, "120 Hz"), (144, "144 Hz"),
          (165, "165 Hz"), (240, "240 Hz"), (360, "360 Hz"))
 CONTROL_W = 280
@@ -35,7 +33,7 @@ class SettingsPage(Page):
     rebuild_requested = Signal()
 
     def __init__(self, ctx):
-        super().__init__()
+        super().__init__(top=40, center=True)
         self.ctx = ctx
         self.body.addWidget(label("Settings", "title"))
         self.gap(8)
@@ -73,7 +71,7 @@ class SettingsPage(Page):
         cpus = os.cpu_count() or 4
         self.cpus = combo([(n, f"{n} processors") for n in range(2, cpus + 1)], cfgmod.vm_cpus(ctx.cfg))
         col.addWidget(Field("Processors", self.cpus, "Leave at least two for this PC."))
-        self.res = combo(RESOLUTIONS, ctx.cfg.get("resolution", "auto"))
+        self.res = combo(cfgmod.RESOLUTIONS, ctx.cfg.get("resolution", "auto"))
         col.addWidget(Field("Resolution", self.res, "The screen size that games see."))
         self.hz = combo(HERTZ, ctx.cfg.get("refresh_hz", "auto"))
         col.addWidget(Field("Refresh rate", self.hz, "The highest frame rate a game can show."))

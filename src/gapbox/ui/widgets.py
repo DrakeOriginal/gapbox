@@ -148,10 +148,11 @@ def set_tone(w: QLabel, tone: str) -> None:
 
 
 class Button(QAbstractButton):
-    def __init__(self, text: str, primary: bool = False, parent=None):
+    def __init__(self, text: str, primary: bool = False, parent=None, compact: bool = False):
         super().__init__(parent)
         self.setText(text)
         self._primary = primary
+        self._compact = compact
         self._press = 1.0
         self._anim = QPropertyAnimation(self, b"press", self)
         self._anim.setDuration(t.PRESS)
@@ -179,6 +180,8 @@ class Button(QAbstractButton):
 
     def sizeHint(self):
         fm = self.fontMetrics()
+        if self._compact:
+            return QSize(max(t.px(76), fm.horizontalAdvance(self.text()) + t.px(36)), t.px(t.CHIP))
         return QSize(max(t.px(120), fm.horizontalAdvance(self.text()) + t.px(48)), t.px(t.CONTROL))
 
     def event(self, e):
@@ -217,7 +220,7 @@ class Button(QAbstractButton):
 
 
 class NavItem(QAbstractButton):
-    """One row in the side column."""
+    """One tab in the top bar; the open page is underlined."""
 
     def __init__(self, text: str, parent=None):
         super().__init__(parent)
@@ -226,7 +229,9 @@ class NavItem(QAbstractButton):
         self.setAutoExclusive(True)
         self.setCursor(Qt.CursorShape.PointingHandCursor)
         self.setAttribute(Qt.WidgetAttribute.WA_Hover)
-        self.setFixedHeight(t.px(t.ROW))
+        self.setFont(t.font("label"))
+        self.setFixedHeight(t.px(t.BAR))
+        self.setFixedWidth(self.fontMetrics().horizontalAdvance(text) + t.px(40))
         self._tabbed = False
 
     def focusInEvent(self, e):
@@ -237,14 +242,59 @@ class NavItem(QAbstractButton):
         p = QPainter(self)
         p.setRenderHint(QPainter.RenderHint.Antialiasing)
         r = QRectF(self.rect())
-        if self.isChecked() or self.underMouse() or (self.hasFocus() and self._tabbed):
+        lit = self.underMouse() or (self.hasFocus() and self._tabbed)
+        if lit and not self.isChecked():
             p.setPen(Qt.PenStyle.NoPen)
-            p.setBrush(QColor(t.LIFT if self.isChecked() else t.SLATE))
-            p.drawRoundedRect(r, t.CORNER, t.CORNER)
+            p.setBrush(QColor(t.SLATE))
+            pad = t.px(10)
+            p.drawRoundedRect(r.adjusted(t.px(4), pad, -t.px(4), -pad), t.CORNER, t.CORNER)
         p.setFont(t.font("label"))
-        p.setPen(QColor(t.INK if self.isChecked() else t.DIM))
-        p.drawText(r.adjusted(t.px(16), 0, 0, 0), Qt.AlignmentFlag.AlignVCenter | Qt.AlignmentFlag.AlignLeft,
-                   self.text())
+        p.setPen(QColor(t.INK if self.isChecked() or lit else t.FAINT))
+        p.drawText(r, Qt.AlignmentFlag.AlignCenter, self.text())
+        if self.isChecked():
+            w = self.fontMetrics().horizontalAdvance(self.text())
+            p.fillRect(QRectF((r.width() - w) / 2, r.height() - t.px(3), w, t.px(3) - 1), QColor(t.EMBER))
+
+
+class StatusDot(QWidget):
+    """The sandbox state as one colored dot; it breathes while something is on its way."""
+
+    def __init__(self, parent=None):
+        super().__init__(parent)
+        self.setFixedSize(t.px(22), t.px(22))
+        self._color, self._phase = t.FAINT, 0.0
+        self._timer = QTimer(self)
+        self._timer.setInterval(40)
+        self._timer.timeout.connect(self._tick)
+
+    def set(self, color: str, pulse: bool = False):
+        self._color = color
+        if pulse and not self._timer.isActive():
+            self._timer.start()
+        elif not pulse:
+            self._timer.stop()
+            self._phase = 0.0
+        self.update()
+
+    def _tick(self):
+        self._phase = (self._phase + 0.04) % 1.0
+        self.update()
+
+    def paintEvent(self, _):
+        import math
+        p = QPainter(self)
+        p.setRenderHint(QPainter.RenderHint.Antialiasing)
+        p.setPen(Qt.PenStyle.NoPen)
+        c = QPointF(self.width() / 2, self.height() / 2)
+        r = t.px(4.5)
+        glow = 0.22 if self._color != t.FAINT else 0.0
+        if self._timer.isActive():
+            glow = 0.12 + 0.22 * (0.5 - 0.5 * math.cos(self._phase * 2 * math.pi))
+        if glow:
+            p.setBrush(t.color(self._color, glow))
+            p.drawEllipse(c, r * 2.1, r * 2.1)
+        p.setBrush(QColor(self._color))
+        p.drawEllipse(c, r, r)
 
 
 class ProgressLine(QWidget):
@@ -388,13 +438,16 @@ class Card(QWidget):
 class Page(QWidget):
     """Base for every page: one left-aligned column with a maximum width."""
 
-    def __init__(self, parent=None, max_width: int = t.CONTENT_MAX):
+    def __init__(self, parent=None, max_width: int = t.CONTENT_MAX, top: int | None = None, center: bool = False):
         super().__init__(parent)
         self.setObjectName("Page")
         self._max = max_width
+        self._top = top
         outer = QHBoxLayout(self)
         outer.setContentsMargins(0, 0, 0, 0)
         self._outer = outer
+        if center:
+            outer.addStretch(0)
         self.column = QWidget()
         self.column.setMaximumWidth(t.px(max_width))
         self.body = QVBoxLayout(self.column)
@@ -405,7 +458,7 @@ class Page(QWidget):
 
     def resizeEvent(self, e):
         m = t.margin(self.width())
-        top = max(t.px(48), round(self.height() * 0.09))
+        top = t.px(self._top) if self._top is not None else max(t.px(48), round(self.height() * 0.09))
         self._outer.setContentsMargins(m, top, m, t.px(48))
         super().resizeEvent(e)
 

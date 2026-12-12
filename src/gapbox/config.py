@@ -24,7 +24,8 @@ DEFAULTS: dict = {
     "disk_gb": DEFAULT_DISK_GB,  # chosen at setup; takes effect on a fresh base build or "Rebuild Windows"
     "vm_memory_mb": "auto",   # half of host RAM, at most 16 GB, leaving 4 GB free
     "vm_cpus": "auto",        # host logical cores minus 2, so the host and the viewer stay responsive
-    "resolution": "auto",     # "auto" = the largest host monitor, or "WIDTHxHEIGHT"
+    "resolution": "auto",     # "auto" = fit the game area (window_size), "screen" = the largest monitor, or "WxH"
+    "window_size": "",        # the game area in pixels at the last start; "auto" uses it so there are no black bars
     "refresh_hz": "auto",     # "auto" = that monitor's refresh rate
     "gpu": "auto",            # "auto" = GPU paravirtualization, "off" = software display
     "audio": True,
@@ -68,6 +69,11 @@ def save(paths: Paths, cfg: dict) -> None:
     tmp = paths.config.with_suffix(".tmp")
     tmp.write_text(json.dumps(cfg, indent=2), encoding="utf-8")
     os.replace(tmp, paths.config)
+
+
+RESOLUTIONS = (("auto", "Fit window"), ("screen", "Screen size"), ("1280x720", "1280 x 720"),
+               ("1600x900", "1600 x 900"), ("1920x1080", "1920 x 1080"), ("2560x1440", "2560 x 1440"),
+               ("3840x2160", "3840 x 2160"))
 
 
 class _MemoryStatus(ctypes.Structure):

@@ -168,11 +168,12 @@ class Runner:
         self.last_list_check = 0.0
         self.saves_handled = False   # this session's restored saves were moved out of saves\\pending
         self.guest_upgraded = False  # restarted once so an updated guest script runs
+        self.display = ""            # "WxH" of this session's screen; the UI keeps its window in that shape
 
     def report(self, phase: str, detail: str) -> None:
         state.write_state(self.paths, phase, detail, game=self.game.get("name", "") if self.game else "",
                           vm_id=self.vm_id, runtime_id=self.runtime_id, gpu_error=self.gpu_error, game_exit=self.game_exit,
-                          game_running=self.game_running)
+                          game_running=self.game_running, display=self.display)
 
     def boot(self, retries_left: int = BOOT_RETRIES, rebuild_payload: bool = False) -> None:
         self.running, self.retries_left = False, retries_left
@@ -182,6 +183,7 @@ class Runner:
         check_windows(self.paths)
         check_memory()
         plan = session_plan(self.paths, self.cfg, uuid.uuid4().hex[:8])
+        self.display = f'{plan["width"]}x{plan["height"]}'
         self.saves_handled = False
         # Only image files are made here; none of them is ever attached to or mounted on the host.
         game_iso = disks.build_payload_disk(self.paths, self.game, force=rebuild_payload)

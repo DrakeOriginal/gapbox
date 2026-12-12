@@ -69,7 +69,9 @@ static std::atomic<bool> g_box{false};  // picture letterboxed inside the client
 // The guest-aspect rect centered in a cw x ch client; the render viewport and mouse_abs use the same one.
 static RECT view_rect(LONG cw, LONG ch, LONG gw, LONG gh) {
     LONG vw = cw, vh = ch;
-    if (gw > 0 && gh > 0) { if ((long long)cw * gh > (long long)ch * gw) vw = (LONG)((long long)ch * gw / gh); else vh = (LONG)((long long)cw * gh / gw); }
+    const long long a = (long long)cw * gh, b = (long long)ch * gw;
+    if (gw > 0 && gh > 0 && (a > b ? a - b : b - a) * 100 > (a > b ? a : b) * 3) {  // within 3% of the shape: fill, no bars
+        if (a > b) vw = (LONG)((long long)ch * gw / gh); else vh = (LONG)((long long)cw * gh / gw); }
     LONG x = (cw - vw) / 2, y = (ch - vh) / 2; return {x, y, x + vw, y + vh};
 }
 static uint64_t g_presents;         // Present calls (render thread only)

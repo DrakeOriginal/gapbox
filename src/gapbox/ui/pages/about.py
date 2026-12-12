@@ -27,7 +27,7 @@ LICENSES = (
 
 class AboutPage(Page):
     def __init__(self, ctx):
-        super().__init__()
+        super().__init__(top=40, center=True)
         self.ctx = ctx
         self.body.addWidget(Wordmark(44))
         self.body.addWidget(label(f"Version {__version__}", "mono", "faint"))
