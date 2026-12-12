@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.2
+
+- Redesigned the setup wizard and the main window: clearer headings, steadier spacing and sizing, a two-column
+  setup layout, and tidied wording throughout.
+- Fixed host desktop freezes when a game hangs the sandbox's graphics. 1.0.1 stopped raising the sandbox's GPU
+  hang timeout to 60 s but left the raised value on sandboxes made earlier. The sandbox now removes it and restarts
+  once, so a hang clears in about 2 s again.
+
 ## 1.0.1
 
 - Setup now asks how big the sandbox disk may grow: 64 GB and up, 128 GB by default. The disk is dynamic, so it

@@ -9,7 +9,7 @@ before you report a problem.
 
 Report it privately through
 [private vulnerability reporting](https://github.com/drakeoriginal/gapbox/security/advisories/new). Do not open a
-public issue, discussion or pull request for it.
+public issue, discussion or pull request for it. Ordinary bugs go through the same private form.
 
 Please include:
 

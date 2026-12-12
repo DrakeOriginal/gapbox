@@ -9,6 +9,7 @@ __pycache__/
 .ruff_cache/
 
 # Dev-only snapshots and transient results (never needed in git)
+.chats/
 notes/gapbox/repo-snapshot/
 notes/gapbox/e2e-result.json
 

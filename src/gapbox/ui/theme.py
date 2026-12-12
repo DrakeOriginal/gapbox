@@ -11,8 +11,10 @@ from PySide6.QtGui import QColor, QFont, QFontDatabase
 # Palette
 VOID = "#070608"        # page background
 NIGHT = "#0F0E11"       # side column, sheets
+CARD = "#141217"        # raised panel that groups rows
 SLATE = "#19171C"       # controls at rest
 LIFT = "#26232A"        # focused or pressed control
+BORDER = "#2A2730"      # hairline edge on a raised panel
 INK = "#F2F1F4"         # primary text
 DIM = "#B1AFB5"         # supporting text, values
 FAINT = "#85838A"       # section names, units, disabled
@@ -24,14 +26,14 @@ LINE_ALPHA = 0.11       # empty progress and slider tracks
 # Type: (size px, weight, leading)
 SANS, MONO, DOTS = "IBM Plex Sans", "IBM Plex Mono", "DotGothic16"
 TYPE = {
-    "display": (64, 350, 1.12),
-    "title": (40, 400, 1.12),
-    "heading": (26, 600, 1.4),
-    "body": (19, 400, 1.4),
-    "label": (16, 600, 1.4),
-    "caption": (13, 600, 1.4),   # all caps
-    "numeral": (16, 400, 1.4),   # tabular figures
-    "mono": (15, 400, 1.4),      # small values
+    "display": (44, 500, 1.1),
+    "title": (29, 600, 1.15),
+    "heading": (22, 600, 1.3),
+    "body": (17, 400, 1.5),
+    "label": (15, 600, 1.4),
+    "caption": (12, 600, 1.4),   # all caps
+    "numeral": (15, 400, 1.4),   # tabular figures
+    "mono": (14, 400, 1.5),      # small values
     "hero": (40, 400, 1.12),     # a number that stands alone, in the dot font
 }
 
@@ -125,10 +127,12 @@ def qss() -> str:
     line_rgba = f"rgba(242, 241, 244, {int(LINE_ALPHA * 255)})"
     roles = "\n".join(f'QLabel[role="{k}"] {{ {_role_qss(k)} }}' for k in TYPE)
     return f"""
-* {{ font-family: "{SANS}"; font-size: {px(19)}px; color: {INK}; outline: none; }}
+* {{ font-family: "{SANS}"; font-size: {px(17)}px; color: {INK}; outline: none; }}
 QMainWindow, QWidget#Shell, QWidget#Wizard {{ background: {VOID}; }}
 QScrollArea, QScrollArea > QWidget > QWidget {{ background: transparent; border: none; }}
 QWidget#Nav {{ background: {NIGHT}; }}
+QWidget#Brand {{ background: {NIGHT}; border-left: 1px solid {BORDER}; }}
+QWidget#Card {{ background: {CARD}; border: 1px solid {BORDER}; border-radius: {px(12)}px; }}
 QLabel {{ background: transparent; color: {INK}; }}
 {roles}
 QLabel[tone="dim"] {{ color: {DIM}; }}

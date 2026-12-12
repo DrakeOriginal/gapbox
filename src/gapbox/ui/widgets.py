@@ -103,9 +103,11 @@ class Wordmark(QWidget):
 class DotMark(QWidget):
     """The icon's outline drawn as a dot matrix, used as a background picture."""
 
-    def __init__(self, parent=None, opacity: float = 0.46):
+    def __init__(self, parent=None, opacity: float = 0.46, dots: str = t.LIFT, density: float = 34.0):
         super().__init__(parent)
         self._opacity = opacity
+        self._dots = dots
+        self._density = density
         self.setAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents)
 
     def paintEvent(self, _):
@@ -113,10 +115,10 @@ class DotMark(QWidget):
         p.setRenderHint(QPainter.RenderHint.Antialiasing)
         icon = _Icon.get()
         canvas = icon.canvas(QRectF(self.rect()))
-        step = max(6.0, self.width() / 34)
+        step = max(6.0, self.width() / self._density)
         r = step * 0.26
         p.setPen(Qt.PenStyle.NoPen)
-        p.setBrush(t.color(t.LIFT, 1.0))
+        p.setBrush(t.color(self._dots, 1.0))
         p.setOpacity(self._opacity)
         y = step / 2
         while y < self.height():
@@ -365,6 +367,22 @@ class InfoRow(QWidget):
     def set(self, value: str, tone: str = ""):
         self.value.setText(value)
         set_tone(self.value, tone)
+
+
+class Card(QWidget):
+    """A raised panel that groups rows into one deliberate object."""
+
+    def __init__(self, parent=None):
+        super().__init__(parent)
+        self.setObjectName("Card")
+        self.setAttribute(Qt.WidgetAttribute.WA_StyledBackground)
+        self.body = QVBoxLayout(self)
+        self.body.setContentsMargins(t.px(20), t.px(10), t.px(20), t.px(10))
+        self.body.setSpacing(t.px(2))
+
+    def add(self, w: QWidget):
+        self.body.addWidget(w)
+        return w
 
 
 class Page(QWidget):

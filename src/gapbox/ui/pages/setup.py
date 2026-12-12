@@ -22,7 +22,8 @@ from gapbox.paths import default_data_dir
 from gapbox.ui import tasks
 from gapbox.ui import theme as t
 from gapbox.ui.pages import button_row
-from gapbox.ui.widgets import Button, DotMark, Field, InfoRow, Mark, Page, ProgressLine, Wordmark, label, set_tone
+from gapbox.ui.widgets import (Button, Card, DotMark, Field, InfoRow, Mark, Page, ProgressLine, Wordmark, label,
+                               set_tone)
 from setup import hyperv
 
 NEED_GB = 40
@@ -40,6 +41,7 @@ def step_caption(n: int) -> str:
 class Step(Page):
     def __init__(self, n: int, title: str, text: str = ""):
         super().__init__()
+        self.body.addStretch(1)  # with each page's trailing stretch this centers the step in the pane
         self.caption = label(step_caption(n), "caption", "faint")
         self.title = label(title, "title", wrap=True)
         self.text = label(text, "body", "dim", wrap=True)
@@ -110,6 +112,28 @@ def data_dir_for(root: str) -> str:
     return system if system[:2].upper() == root[:2].upper() else str(Path(root) / "Gapbox")
 
 
+class BrandPanel(QWidget):
+    """The right half of the wizard. The mark as quiet brand art over one line of what Gapbox is, so the window
+    reads as a composed two-pane layout instead of a column against empty space."""
+
+    def __init__(self, parent=None):
+        super().__init__(parent)
+        self.setObjectName("Brand")
+        self.setAttribute(Qt.WidgetAttribute.WA_StyledBackground)
+        col = QVBoxLayout(self)
+        col.setContentsMargins(t.px(56), t.px(56), t.px(56), t.px(56))
+        col.setSpacing(0)
+        col.addStretch(3)
+        self.art = DotMark(opacity=0.85, dots=t.FAINT, density=30.0)
+        self.art.setFixedSize(t.px(344), t.px(344))
+        col.addWidget(self.art, 0, Qt.AlignmentFlag.AlignHCenter)
+        col.addSpacing(t.px(44))
+        tag = label("Windows games in a sandbox\nwith no network", "heading", "dim")
+        tag.setAlignment(Qt.AlignmentFlag.AlignHCenter)
+        col.addWidget(tag)
+        col.addStretch(4)
+
+
 class SetupWizard(QWidget):
     finished = Signal()
 
@@ -124,18 +148,24 @@ class SetupWizard(QWidget):
         self._rate = None
         self._last = None
 
-        self.mascot = DotMark(self)
-        outer = QVBoxLayout(self)
+        outer = QHBoxLayout(self)
         outer.setContentsMargins(0, 0, 0, 0)
         outer.setSpacing(0)
+        leftpane = QWidget()
+        lcol = QVBoxLayout(leftpane)
+        lcol.setContentsMargins(0, 0, 0, 0)
+        lcol.setSpacing(0)
         self.top = QWidget()
         top = QHBoxLayout(self.top)
         top.addWidget(Wordmark(24))
-        outer.addWidget(self.top)
+        lcol.addWidget(self.top)
         self.stack = QStackedWidget()
-        outer.addWidget(self.stack, 1)
+        lcol.addWidget(self.stack, 1)
         self.progress = ProgressLine()
-        outer.addWidget(self.progress)
+        lcol.addWidget(self.progress)
+        outer.addWidget(leftpane, 46)
+        self.brand = BrandPanel()
+        outer.addWidget(self.brand, 54)
 
         self.steps = {}
         self._welcome()
@@ -150,11 +180,8 @@ class SetupWizard(QWidget):
         self.goto("welcome")
 
     def resizeEvent(self, e):
-        m = t.margin(self.width())
+        m = t.margin(round(self.width() * 0.46))  # the left pane's width, so the wordmark lines up with the pages
         self.top.layout().setContentsMargins(m, t.px(32), m, 0)
-        side = round(min(self.width(), self.height()) * 0.42)
-        self.mascot.setGeometry(self.width() - round(side * 0.82), self.height() - round(side * 0.86), side, side)
-        self.mascot.lower()
         super().resizeEvent(e)
 
     def _add(self, key, page):
@@ -164,7 +191,6 @@ class SetupWizard(QWidget):
 
     def goto(self, key):
         self.stack.setCurrentWidget(self.steps[key])
-        self.mascot.setVisible(key != "work")
         if key != "work":
             self.progress.set_value(None)
         if key == "checks":
@@ -205,12 +231,14 @@ class SetupWizard(QWidget):
     def _checks(self):
         p = self._add("checks", Step(1, "Checking this PC"))
         self.check_rows = {}
+        card = Card()
         for cid, name in CHECK_NAMES.items():
             row = InfoRow(name, "")
             row.value.setProperty("role", "body")
             set_tone(row.value, "faint")
             self.check_rows[cid] = row
-            p.body.addWidget(row)
+            card.add(row)
+        p.body.addWidget(card)
         p.gap(16)
         self.check_note = label("", "body", "dim", wrap=True)
         p.body.addWidget(self.check_note)

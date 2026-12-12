@@ -94,7 +94,7 @@ if ($PayloadRoot) {
 # Version 2: the host never opens this Windows disk. Everything it hands over comes on the drives the VM has:
 # the game DVD (above), the settings DVD (gapbox-config.txt), the GPU driver DVD (gapbox-gpu.txt) and the saves disk,
 # which this script formats on first sight and which outlives this Windows disk.
-$GuestVersion = 2
+$GuestVersion = 3
 $ConfigRoot = $null
 $GpuRoot = $null
 $SavesRoot = $null
@@ -320,6 +320,19 @@ try {
     # Leave TDR (GPU hang recovery) at the Windows default. Raising it to 60 s meant a hung GPU-PV
     # frame pinned the shared physical GPU - and the host desktop with it - for up to a minute; at the
     # default a hang clears in ~2 s, so a slow guest frame can never lock the host display.
+    # Disks made before 1.0.2 still carry the 60 s values; Windows reads them only at boot, so remove them and restart once.
+    $gd = "HKLM:\SYSTEM\CurrentControlSet\Control\GraphicsDrivers"
+    $tdr = @((Get-ItemProperty -Path $gd -ErrorAction SilentlyContinue).PSObject.Properties.Name | Where-Object { $_ -in "TdrDelay", "TdrDdiDelay" })
+    if ($tdr.Count -and -not $LaunchOnly) {
+        Remove-ItemProperty -Path $gd -Name $tdr -ErrorAction SilentlyContinue
+        $left = @((Get-ItemProperty -Path $gd -ErrorAction SilentlyContinue).PSObject.Properties.Name | Where-Object { $_ -in "TdrDelay", "TdrDdiDelay" })
+        if (-not $left.Count) {
+            Write-Log "[GPU] removed old GPU hang timeout ($($tdr -join ',')), restarting so Windows uses the default"
+            Start-Process -FilePath "shutdown.exe" -ArgumentList "/r","/f","/t","0" -WindowStyle Hidden
+            exit 0
+        }
+        Write-Log "[GPU] could not remove old GPU hang timeout ($($left -join ','))"
+    }
     # Keep a small dump of any program that crashes.
     $ld = "HKLM:\SOFTWARE\Microsoft\Windows\Windows Error Reporting\LocalDumps"
     New-Item -Path $ld -Force -ErrorAction SilentlyContinue | Out-Null

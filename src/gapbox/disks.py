@@ -29,7 +29,7 @@ CONFIG_MARKER = "gapbox-config.txt"   # the medium with this start's settings
 GUEST_FILES = ("gapbox-guest.ps1", "deps-install.ps1", "launch-gapbox.vbs")
 GUEST_PROGRAMS = ("gapbox_capture.exe", "gapbox_audio.exe", "gbshm.sys")
 SAVES_DISK_MB = 65536                 # grows as needed; the guest formats it on first use
-GUEST_VERSION = 2                     # the guest script reports this in READY; older ones update themselves and restart
+GUEST_VERSION = 3                    # the guest script reports this in READY; older ones update themselves and restart
 
 
 def run_cmd(args: list[str], timeout: float = 120, env: dict | None = None) -> subprocess.CompletedProcess:

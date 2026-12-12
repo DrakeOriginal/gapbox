@@ -55,42 +55,43 @@ Gapbox is free and open source under the MIT license. All of its code is in this
 
 ### Safety
 
-- **No network.** The sandbox has no network adapter. Gapbox logs the adapter count at every start.
-- **Your game folder stays untouched.** Gapbox plays a read-only copy, so the game cannot change the original.
-- **Files only go in.** Files enter on read-only disc images. Your PC never opens the sandbox's disks.
+Nothing inside the sandbox can reach a network, because it has no adapter at all. Gapbox counts the adapters at
+every start and writes the number to the log, so you can check for yourself. The game also runs from a read-only
+copy of your folder, so it cannot change your original files, or even write inside its own folder. Everything that
+goes in arrives on read-only disc images, and your PC never opens the sandbox's own disks.
 
 ### Playing
 
-- **Your graphics card.** Games use your NVIDIA, AMD or Intel card with the driver already on your PC.
-- **Sound, keyboard and mouse.** Sound plays on your PC. Click the picture and your keys go to the game.
-- **Controllers.** Xbox pads, DualSense and DualShock 4 work. The DualShock 4 has no rumble.
+Games run on your real graphics card, using the NVIDIA, AMD or Intel driver you already have. Sound comes out of
+your PC as usual. Click the game picture and your keyboard and mouse go to the game; click away and you get them
+back. Xbox controllers, the DualSense and the DualShock 4 all work, though the DualShock 4 has no rumble.
 
 ### Games and runtimes
 
-- **Add a folder, press Play.** If the folder has several programs, you pick the one that starts the game.
-- **Runtimes installed for you.** Gapbox finds the Visual C++, DirectX, .NET, XNA, OpenAL and PhysX files a game
-  needs. It downloads them on your PC and checks each one against a pinned SHA-256 hash.
-- **Drop folder.** Files you put in the drop folder show up on the sandbox's desktop.
+Point Gapbox at a game's folder and press Play. If the folder holds more than one program, you choose which one
+starts the game. Before it runs, Gapbox works out which runtimes the game needs (Visual C++, DirectX, .NET, XNA,
+OpenAL, PhysX), downloads them on your PC, and checks every file against a pinned SHA-256 hash. Anything you leave
+in the drop folder shows up on the sandbox's desktop.
 
 ### Saves
 
-- **Windows stays.** All games share one Windows in the sandbox. Settings and saves stay between sessions.
-- **Save backup.** When a game ends or the sandbox stops, Gapbox copies Documents, Saved Games and AppData to a separate saves disk.
-  A new Windows gets those folders back. Other save locations are not copied.
-- **Start fresh.** One button gives you a new Windows. Gapbox moves the old one aside and keeps it.
+Your games share one Windows inside the sandbox, so settings and saves carry from one session to the next. When a
+game closes or the sandbox stops, Gapbox copies Documents, Saved Games and AppData onto a separate saves disk; if
+you rebuild Windows later, those folders come back. Saves kept anywhere else are not copied. The Start fresh button
+hands you a clean Windows and keeps the old one aside, in case you want it back.
 
 ## Download
 
 | Version | Released | Download | Size |
 | --- | --- | --- | --- |
-| **1.0.1** | 2026-12-12 | Installer: [GapboxSetup-1.0.1.exe](https://github.com/drakeoriginal/gapbox/releases/download/v1.0.1/GapboxSetup-1.0.1.exe) | 21.4 MB |
-| | | Portable: [Gapbox-1.0.1-portable.zip](https://github.com/drakeoriginal/gapbox/releases/download/v1.0.1/Gapbox-1.0.1-portable.zip) | 29.7 MB |
+| **1.0.2** | 2026-12-12 | Installer: [GapboxSetup-1.0.2.exe](https://github.com/drakeoriginal/gapbox/releases/download/v1.0.2/GapboxSetup-1.0.2.exe) | 21.4 MB |
+| | | Portable: [Gapbox-1.0.2-portable.zip](https://github.com/drakeoriginal/gapbox/releases/download/v1.0.2/Gapbox-1.0.2-portable.zip) | 29.7 MB |
 
 Older versions are on the [Releases page](https://github.com/drakeoriginal/gapbox/releases). The
 [changelog](CHANGELOG.md) lists what changed.
 
 The installer is not code-signed yet, so Windows SmartScreen may say the publisher is unknown. Click **More info**,
-then **Run anyway**. To check your download, run `Get-FileHash GapboxSetup-1.0.1.exe` in PowerShell and compare the
+then **Run anyway**. To check your download, run `Get-FileHash GapboxSetup-1.0.2.exe` in PowerShell and compare the
 result with `SHA256SUMS.txt` on the Releases page.
 
 If Gapbox is useful to you, a star on this repository helps other people find it.
@@ -101,7 +102,7 @@ If Gapbox is useful to you, a star on this repository helps other people find it
 
 ## Install
 
-1. Run **GapboxSetup-1.0.1.exe**. For the portable version, extract the zip and run `Gapbox.exe`.
+1. Run **GapboxSetup-1.0.2.exe**. For the portable version, extract the zip and run `Gapbox.exe`.
 2. Open Gapbox. The first-time setup checks your PC, turns on Hyper-V and builds the sandbox. It takes about 10
    minutes on a fast connection. If Hyper-V is off, Windows restarts once.
 3. On the **Library** page, click **Add game folder** and pick the game's folder. Open it and press
@@ -134,8 +135,7 @@ What these parts need to do:
 - Windows edition: Windows Home has no Hyper-V and cannot run Gapbox. Windows 10 version 2004 or newer passes
   setup's checks, but Gapbox is tested only on Windows 11.
 
-These are the parts Gapbox needs to run, drawn from what Hyper-V, GPU sharing and Windows 11 require. The example
-chips are the oldest in each supported family. Pick any processor and graphics card at or above them.
+The example chips are only the oldest Microsoft still supports in each family. Anything newer works.
 
 ### Check your PC
 
@@ -156,8 +156,8 @@ Gapbox's setup runs the same checks and tells you what to change.
 - The save backup covers only Documents, Saved Games and AppData. Saves in the registry or other folders stay in
   the current Windows only.
 - Controllers other than Xbox, DualSense and DualShock 4 need a tool such as Steam Input.
-- Runtimes outside Gapbox's list are not installed. If a game reports a missing DLL, open an
-  [issue](https://github.com/drakeoriginal/gapbox/issues).
+- Runtimes outside Gapbox's list are not installed. If a game reports a missing DLL,
+  [report it privately](https://github.com/drakeoriginal/gapbox/security/advisories/new).
 - The Windows in the sandbox is a 90-day evaluation. After day 85, Gapbox asks you to rebuild it in Settings.
 
 ## How it works
@@ -192,8 +192,8 @@ Report security problems privately, as described in [SECURITY.md](SECURITY.md).
 | [Building from source](docs/Build.md) | Tools, repository layout, building the app and a release |
 | [Design overview](docs/DesignOverview.md) | How the window, the runner, the sandbox and the viewer fit together |
 
-Found a bug? Open an [issue](https://github.com/drakeoriginal/gapbox/issues) with your Windows version, graphics card
-and the log lines from around the problem.
+Found a bug? [Report it privately](https://github.com/drakeoriginal/gapbox/security/advisories/new) with your Windows version, graphics card
+and the log lines from around the problem. Reports are seen only by the maintainer.
 
 ## License
 

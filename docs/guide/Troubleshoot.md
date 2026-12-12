@@ -34,6 +34,6 @@ run setup again from the start, close Gapbox and move the data folder somewhere 
 
 ## Reporting a problem
 
-Open an [issue](https://github.com/drakeoriginal/gapbox/issues) with your Windows version, graphics card, Gapbox
+[Report it privately](https://github.com/drakeoriginal/gapbox/security/advisories/new) with your Windows version, graphics card, Gapbox
 version and the log lines from around the problem. Do not attach game files or license keys. A crash dump holds part
 of the game's memory, so share one only when asked.

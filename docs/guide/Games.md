@@ -31,8 +31,8 @@ Gapbox knows these runtimes:
 | OpenAL | 2.1 (Creative) |
 | PhysX | Legacy System Software 9.13 |
 
-A missing DLL outside this list is not installed. If a game reports one, open an
-[issue](https://github.com/drakeoriginal/gapbox/issues) with the DLL name and `guest.log`.
+A missing DLL outside this list is not installed. If a game reports one,
+[report it privately](https://github.com/drakeoriginal/gapbox/security/advisories/new) with the DLL name and `guest.log`.
 
 ## Saves
 
@@ -51,8 +51,8 @@ Saves in other places are not backed up. That covers the Windows registry, `C:\P
 They stay in the current Windows and are gone after **Start fresh** or **Rebuild Windows**. If the sandbox crashes
 or you force it off, the sandbox skips the copy until the next normal stop.
 
-So far only a few games have used the backup. It covers the usual save folders, and some games keep saves
-elsewhere.
+Only a few games have exercised this backup so far. It covers the common save folders, but a game that keeps its
+saves somewhere else will not have them backed up.
 
 ## Start fresh and the 90-day Windows
 
