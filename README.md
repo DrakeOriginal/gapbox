@@ -8,7 +8,7 @@
 
 <h1 align="center">Gapbox</h1>
 
-<h3 align="center">Play PC games you don't fully trust in a separate Windows 11 with no internet access.</h3>
+<h3 align="center">Play PC games you don't fully trust in a completely isolated Windows 11.</h3>
 
 <p align="center">
   <a href="https://github.com/drakeoriginal/gapbox/releases/latest"><img src="https://img.shields.io/github/v/release/drakeoriginal/gapbox?label=release&color=5B4FC8&style=flat-square" alt="Latest release"></a>
