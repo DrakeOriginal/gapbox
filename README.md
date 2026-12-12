@@ -31,6 +31,12 @@
   <a href="CHANGELOG.md">Changelog</a>
 </p>
 
+<p align="center">
+  <img src="docs/img/demo.gif" alt="A fake cracked game runs inside Gapbox and tries to call home, scan the home network, search the drives, steal browser passwords and drop a ransom note. All 7 attempts are blocked or stay inside the sandbox." width="800">
+</p>
+
+<p align="center"><sub>A harmless test program that acts like malware, recorded inside Gapbox. 0 of its 7 attacks reached the real PC.</sub></p>
+
 ## What it is
 
 Gapbox runs PC games inside a second Windows 11 on your PC, called the sandbox. The sandbox has no network adapter,
