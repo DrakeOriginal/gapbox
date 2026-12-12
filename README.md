@@ -1,0 +1,178 @@
+<p align="center">
+  <a href="https://x.com/drakecoder"><img src="docs/img/author.png" alt="Made by @drakecoder. Follow on X" width="379"></a>
+</p>
+
+<p align="center">
+  <img src="assets/branding/gapbox_icon.png" alt="Gapbox icon" width="220">
+</p>
+
+<h1 align="center">Gapbox</h1>
+
+<h3 align="center">Play PC games you don't fully trust in a separate Windows 11 with no internet access.</h3>
+
+<p align="center">
+  <a href="https://github.com/drakeoriginal/gapbox/releases/latest"><img src="https://img.shields.io/github/v/release/drakeoriginal/gapbox?label=release&color=5B4FC8&style=flat-square" alt="Latest release"></a>
+  <a href="https://github.com/drakeoriginal/gapbox/releases"><img src="https://img.shields.io/github/downloads/drakeoriginal/gapbox/total?label=downloads&color=7B6FE0&style=flat-square" alt="Downloads"></a>
+  <a href="#requirements"><img src="https://img.shields.io/badge/Windows%2011-tested-3E3591?style=flat-square&logo=windows11&logoColor=white" alt="Windows 11"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-9D93F0?style=flat-square" alt="License: MIT"></a>
+</p>
+
+<p align="center">
+  <a href="#download">Download</a>
+  &nbsp;&middot;&nbsp;
+  <a href="#requirements">Requirements</a>
+  &nbsp;&middot;&nbsp;
+  <a href="docs/guide/README.md">Guide</a>
+  &nbsp;&middot;&nbsp;
+  <a href="#known-limits">Known limits</a>
+  &nbsp;&middot;&nbsp;
+  <a href="CHANGELOG.md">Changelog</a>
+</p>
+
+## What it is
+
+Gapbox runs PC games inside a second Windows 11 on your PC, called the sandbox. The sandbox has no network adapter,
+so a game inside it cannot reach the internet or your home network. It also cannot see your files. Games still draw
+on your real graphics card, because Windows shares the card with the sandbox. Games that need an online account,
+an online launcher or online anti-cheat do not work.
+
+> [!NOTE]
+> Download Gapbox only from the [Releases page](https://github.com/drakeoriginal/gapbox/releases) of this
+> repository. There is no other website.
+
+## Features
+
+### Safety
+
+- **No network.** The sandbox has no network adapter. Gapbox logs the adapter count at every start.
+- **Your game folder stays untouched.** Gapbox plays a read-only copy, so the game cannot change the original.
+- **Files only go in.** Files enter on read-only disc images. Your PC never opens the sandbox's disks.
+
+### Playing
+
+- **Your graphics card.** Games use your NVIDIA, AMD or Intel card with the driver already on your PC.
+- **Sound, keyboard and mouse.** Sound plays on your PC. Click the picture and your keys go to the game.
+- **Controllers.** Xbox pads, DualSense and DualShock 4 work. The DualShock 4 has no rumble.
+
+### Games and runtimes
+
+- **Add a folder, press Play.** If the folder has several programs, you pick the one that starts the game.
+- **Runtimes installed for you.** Gapbox finds the Visual C++, DirectX, .NET, XNA, OpenAL and PhysX files a game
+  needs. It downloads them on your PC and checks each one against a pinned SHA-256 hash.
+- **Drop folder.** Files you put in the drop folder show up on the sandbox's desktop.
+
+### Saves
+
+- **Windows stays.** All games share one Windows in the sandbox. Settings and saves stay between sessions.
+- **Save backup.** When a game ends or the sandbox stops, Gapbox copies Documents, Saved Games and AppData to a separate saves disk.
+  A new Windows gets those folders back. Other save locations are not copied.
+- **Start fresh.** One button gives you a new Windows. Gapbox moves the old one aside and keeps it.
+
+## Download
+
+| Version | Released | Download | Size |
+| --- | --- | --- | --- |
+| **1.0.0** | 2026-12-12 | Installer: [GapboxSetup-1.0.0.exe](https://github.com/drakeoriginal/gapbox/releases/download/v1.0.0/GapboxSetup-1.0.0.exe) | 21.4 MB |
+| | | Portable: [Gapbox-1.0.0-portable.zip](https://github.com/drakeoriginal/gapbox/releases/download/v1.0.0/Gapbox-1.0.0-portable.zip) | 29.7 MB |
+
+Older versions are on the [Releases page](https://github.com/drakeoriginal/gapbox/releases). The
+[changelog](CHANGELOG.md) lists what changed.
+
+> [!WARNING]
+> Gapbox includes no Windows and no games. Setup downloads the Windows 11 Enterprise LTSC evaluation from
+> Microsoft, and Microsoft's license terms apply to it.
+
+## Install
+
+1. Run **GapboxSetup-1.0.0.exe**. For the portable version, extract the zip and run `Gapbox.exe`.
+2. Open Gapbox. The first-time setup checks your PC, turns on Hyper-V and builds the sandbox. It took about 10
+   minutes on a fast connection. If Hyper-V was off, Windows restarts once.
+3. On the **Library** page, click **Add game folder** and pick the game's folder. Open it and press
+   **Start** to boot the sandbox.
+
+The [quick start](docs/guide/QuickStart.md) explains each setup step.
+
+## Requirements
+
+| | Minimum | Recommended |
+| --- | --- | --- |
+| Windows | Windows 11 Pro, Enterprise or Education, 64-bit | Windows 11 Pro with current updates |
+| Processor | Any processor Windows 11 supports, for example Intel Core i3-8100 or AMD Ryzen 5 2600 | 6 cores and 12 threads, for example Intel Core i5-12400 or AMD Ryzen 5 5600 |
+| Graphics | NVIDIA GeForce GTX 900 series (GTX 950), AMD Radeon R7/R9 200 series (R7 260) or Intel HD Graphics 500 series (HD 530) | A card that meets the game's own requirements, with a current driver |
+| Memory | 8 GB (the sandbox gets 4 GB) | 16 GB or more (the sandbox gets up to half, at most 16 GB) |
+| Storage | 40 GB free, plus the size of each game | An SSD |
+
+What these parts need to do:
+
+- Processor: Hyper-V needs hardware virtualization with second-level address translation (Intel VT-x with EPT,
+  or AMD-V with RVI). You turn it on in the BIOS or UEFI settings. Every processor on Windows 11's
+  supported list has it.
+- Graphics: the driver must let Windows share the card with a virtual machine (WDDM 2.5 or newer). The cards
+  above are the oldest families Microsoft lists for this kind of sharing. Without such a card, games fall back to
+  slow software graphics.
+- Windows edition: Windows Home has no Hyper-V and cannot run Gapbox. Windows 10 version 2004 or newer passes
+  setup's checks, but nobody has tested it yet.
+
+These are the parts Gapbox needs to run, drawn from what Hyper-V, GPU sharing and Windows 11 require. The example
+chips are the oldest in each supported family. Pick any processor and graphics card at or above them.
+
+### Check your PC
+
+1. Edition: open Settings > System > About and look at "Edition".
+2. Virtualization: open Task Manager > Performance > CPU. It should say "Virtualization: Enabled". If it says
+   Disabled, turn on Intel VT-x or AMD SVM Mode in the BIOS.
+3. Graphics driver: press Win+R, type `dxdiag` and open the Display tab. "Driver Model" should be WDDM 2.5 or
+   higher.
+
+Gapbox's setup runs the same checks and tells you what to change.
+
+## Known limits
+
+- Games that need an online account, an online launcher or online anti-cheat do not work.
+- Gapbox has run on one test PC and with a few games so far. Nobody has tried a laptop with two graphics chips.
+- A game cannot write into its own folder. A game that saves next to its `.exe` cannot save.
+- The save backup covers only Documents, Saved Games and AppData. Saves in the registry or other folders stay in
+  the current Windows only.
+- Controllers other than Xbox, DualSense and DualShock 4 need a tool such as Steam Input.
+- Runtimes outside Gapbox's list are not installed. If a game reports a missing DLL, open an
+  [issue](https://github.com/drakeoriginal/gapbox/issues).
+- The Windows in the sandbox is a 90-day evaluation. After day 85, Gapbox asks you to rebuild it in Settings.
+
+## How it works
+
+1. You press **Start**. Gapbox finds the runtimes the game needs, downloads them on your PC and checks them.
+2. Gapbox packs the game and its runtimes into a read-only disc image (`game.iso`). Your settings and the drop
+   folder go on a second one (`config.iso`), the graphics driver files on a third.
+3. Gapbox starts the sandbox: a Hyper-V virtual machine with no network adapter. It uses `computecore.dll`, the
+   same Windows component that Windows Sandbox uses. Gapbox adds no hypervisor or kernel driver to your PC.
+4. Windows shares your graphics card with the sandbox through GPU paravirtualization (GPU-PV). The sandbox loads
+   your PC's own graphics driver from the disc image.
+5. Inside the sandbox, Gapbox installs the runtimes and starts the game.
+6. The picture reaches the Gapbox window through shared memory. Sound comes out on your PC. Your keyboard, mouse
+   and controller go to the game.
+
+## Security
+
+Gapbox lowers the risk of running a game you are unsure about. It does not make known malware safe. A bug in
+Hyper-V or in the graphics driver could let code break out, so keep Windows and the driver up to date.
+[docs/Security.md](docs/Security.md) lists each way data moves between your PC and the sandbox.
+
+Report security problems privately, as described in [SECURITY.md](SECURITY.md).
+
+## Documentation
+
+| Guide | What it covers |
+| --- | --- |
+| [Quick start](docs/guide/QuickStart.md) | Install, first-time setup, your first game |
+| [Games, saves and controllers](docs/guide/Games.md) | Adding games, runtimes, saves, Start fresh, controls |
+| [Troubleshooting](docs/guide/Troubleshoot.md) | Common problems, log files, starting over |
+| [Security](docs/Security.md) | What the sandbox protects against and what it does not |
+
+Found a bug? Open an [issue](https://github.com/drakeoriginal/gapbox/issues) with your Windows version, graphics card
+and the log lines from around the problem.
+
+## License
+
+Gapbox uses the [MIT License](LICENSE). [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) lists the bundled
+and downloaded components. Gapbox is not affiliated with Microsoft. Windows and Hyper-V are
+trademarks of Microsoft.

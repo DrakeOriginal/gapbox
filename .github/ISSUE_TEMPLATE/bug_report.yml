@@ -1,0 +1,53 @@
+name: Bug report
+description: Report something that does not work.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please check [Troubleshooting](https://github.com/drakeoriginal/gapbox/blob/main/docs/guide/Troubleshoot.md) first. Do not attach game files or license keys.
+  - type: input
+    id: version
+    attributes:
+      label: Gapbox version
+      description: The About page shows it.
+      placeholder: 0.3.0
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version and edition
+      placeholder: Windows 11 Pro 24H2
+    validations:
+      required: true
+  - type: input
+    id: gpu
+    attributes:
+      label: Graphics card and driver version
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where does it happen?
+      options:
+        - Setup
+        - Starting a game
+        - Picture, sound or input
+        - Game runtimes
+        - Gapbox window
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Include the steps to reproduce it and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Log lines
+      description: The Logs button on the Settings page opens the log folder.
+      render: text
