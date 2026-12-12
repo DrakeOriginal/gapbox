@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.0.1
+
+- Setup now asks how big the sandbox disk may grow: 64 GB and up, 128 GB by default. The disk is dynamic, so it
+  only uses the space your games actually take, up to that size. Raise it later from Settings and apply it with
+  Rebuild Windows.
+- Setup and the requirements say to put the sandbox on an M.2 or SATA SSD. On a mechanical hard drive games are
+  extremely slow, because Windows and the game both run from this one disk.
+- A game that hangs the sandbox's graphics no longer freezes the host desktop while Windows recovers it.
+
 ## 1.0.0
 
 - First stable release, shipped as a compiled native build (installer and portable zip).

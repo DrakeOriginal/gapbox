@@ -72,8 +72,8 @@ an online launcher or online anti-cheat do not work.
 
 | Version | Released | Download | Size |
 | --- | --- | --- | --- |
-| **1.0.0** | 2026-12-12 | Installer: [GapboxSetup-1.0.0.exe](https://github.com/drakeoriginal/gapbox/releases/download/v1.0.0/GapboxSetup-1.0.0.exe) | 21.4 MB |
-| | | Portable: [Gapbox-1.0.0-portable.zip](https://github.com/drakeoriginal/gapbox/releases/download/v1.0.0/Gapbox-1.0.0-portable.zip) | 29.7 MB |
+| **1.0.1** | 2026-12-12 | Installer: [GapboxSetup-1.0.1.exe](https://github.com/drakeoriginal/gapbox/releases/download/v1.0.1/GapboxSetup-1.0.1.exe) | 21.4 MB |
+| | | Portable: [Gapbox-1.0.1-portable.zip](https://github.com/drakeoriginal/gapbox/releases/download/v1.0.1/Gapbox-1.0.1-portable.zip) | 29.7 MB |
 
 Older versions are on the [Releases page](https://github.com/drakeoriginal/gapbox/releases). The
 [changelog](CHANGELOG.md) lists what changed.
@@ -84,7 +84,7 @@ Older versions are on the [Releases page](https://github.com/drakeoriginal/gapbo
 
 ## Install
 
-1. Run **GapboxSetup-1.0.0.exe**. For the portable version, extract the zip and run `Gapbox.exe`.
+1. Run **GapboxSetup-1.0.1.exe**. For the portable version, extract the zip and run `Gapbox.exe`.
 2. Open Gapbox. The first-time setup checks your PC, turns on Hyper-V and builds the sandbox. It takes about 10
    minutes on a fast connection. If Hyper-V is off, Windows restarts once.
 3. On the **Library** page, click **Add game folder** and pick the game's folder. Open it and press
@@ -100,7 +100,7 @@ The [quick start](docs/guide/QuickStart.md) explains each setup step.
 | Processor | Any processor Windows 11 supports, for example Intel Core i3-8100 or AMD Ryzen 5 2600 | 6 cores and 12 threads, for example Intel Core i5-12400 or AMD Ryzen 5 5600 |
 | Graphics | NVIDIA GeForce GTX 900 series (GTX 950), AMD Radeon R7/R9 200 series (R7 260) or Intel HD Graphics 500 series (HD 530) | A card that meets the game's own requirements, with a current driver |
 | Memory | 8 GB (the sandbox gets 4 GB) | 16 GB or more (the sandbox gets up to half, at most 16 GB) |
-| Storage | 40 GB free, plus the size of each game | An SSD |
+| Storage | 40 GB free to start; the sandbox disk grows as you install games | An M.2 or SATA SSD |
 
 What these parts need to do:
 
@@ -110,6 +110,10 @@ What these parts need to do:
 - Graphics: the driver must let Windows share the card with a virtual machine (WDDM 2.5 or newer). The cards
   above are the oldest families Microsoft lists for this kind of sharing. Without such a card, games fall back to
   slow software graphics.
+- Storage: setup asks which drive to use and how big the sandbox disk may grow (64 GB and up, 128 GB by default).
+  The disk is dynamic, so it only takes the space your games actually use, up to that size; raise it later from
+  Settings and apply it with Rebuild Windows. Put the sandbox on an M.2 SSD or a SATA SSD. On a mechanical hard
+  drive games are extremely slow, because Windows and the game both run from this one disk.
 - Windows edition: Windows Home has no Hyper-V and cannot run Gapbox. Windows 10 version 2004 or newer passes
   setup's checks, but Gapbox is tested only on Windows 11.
 
